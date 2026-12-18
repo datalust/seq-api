@@ -30,7 +30,7 @@ namespace Seq.Api.Model.Settings
         /// that will be attached to error reports so that the support team
         /// at Datalust can respond with fix/mitigation information.
         /// </summary>
-        public string ReplyEmail { get; set; }
+        public string? ReplyEmail { get; set; }
         
         /// <summary>
         /// If <c>true</c>, anonymized usage telemetry will be sent

@@ -14,8 +14,6 @@
 
 namespace Seq.Api.Model.Shared;
 
-#nullable enable
-
 /// <summary>
 /// The lateral cross join part of a from clause.
 /// </summary>

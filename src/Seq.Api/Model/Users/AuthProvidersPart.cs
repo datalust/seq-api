@@ -24,6 +24,6 @@ namespace Seq.Api.Model.Users
         /// <summary>
         /// The providers.
         /// </summary>
-        public List<AuthProviderInfoPart> Providers { get; set; }
+        public List<AuthProviderInfoPart>? Providers { get; set; }
     }
 }

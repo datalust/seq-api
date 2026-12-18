@@ -22,7 +22,7 @@ try
     var arguments = new Docopt().Apply(usage, args, version: "Seq Query 0.1", exit: true)!;
 
     var server = arguments["<server>"].ToString();
-    var query = Normalize(arguments["<query>"]);
+    var query = arguments["<query>"].ToString();
     var apiKey = Normalize(arguments["--apikey"]);
     var from = Normalize(arguments["--from"]);
     var to = Normalize(arguments["--to"]);
@@ -45,7 +45,7 @@ static string? Normalize(ValueObject? v)
     return string.IsNullOrWhiteSpace(s) ? null : s;
 }
 
-static async Task Run(string server, string? apiKey, string? query, string? from, string? to)
+static async Task Run(string server, string? apiKey, string query, string? from, string? to)
 {
     var connection = new SeqConnection(server, apiKey);
 

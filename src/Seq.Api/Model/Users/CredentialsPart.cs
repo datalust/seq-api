@@ -22,16 +22,16 @@ namespace Seq.Api.Model.Users
         /// <summary>
         /// The username.
         /// </summary>
-        public string Username { get; set; }
+        public string? Username { get; set; }
 
         /// <summary>
         /// The current password; set e.g. when logging in.
         /// </summary>
-        public string Password { get; set; }
+        public string? Password { get; set; }
 
         /// <summary>
         /// A new password; set e.g. when changing passwords.
         /// </summary>
-        public string NewPassword { get; set; }
+        public string? NewPassword { get; set; }
     }
 }

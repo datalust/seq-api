@@ -13,7 +13,7 @@
 // limitations under the License.
 
 using System.Collections.Generic;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace Seq.Api.Model.Root
 {
@@ -33,24 +33,24 @@ namespace Seq.Api.Model.Root
         /// <summary>
         /// The product serving the API.
         /// </summary>
-        public string Product { get; set; }
+        public string? Product { get; set; }
 
         /// <summary>
         /// The version of the product serving the API.
         /// </summary>
-        public string Version { get; set; }
+        public string? Version { get; set; }
 
         /// <summary>
         /// An informational name identifying the instance.
         /// </summary>
-        public string InstanceName { get; set; }
+        public string? InstanceName { get; set; }
         
         /// <summary>
         /// A list of non-default features enabled on this server. Normally, <c langword="null">null</c> unless
         /// an administrator has explicitly opted-into alpha or beta-level features.
         /// </summary>
-        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
-        public List<string> EnabledFeatures { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public List<string>? EnabledFeatures { get; set; }
 
         /// <summary>
         /// Links to resources exposed by the API.

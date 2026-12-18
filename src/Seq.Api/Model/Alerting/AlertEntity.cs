@@ -1,4 +1,4 @@
-// Copyright Datalust and contributors. 
+// Copyright © Datalust and contributors. 
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -29,17 +29,17 @@ namespace Seq.Api.Model.Alerting
         /// <summary>
         /// A friendly, human-readable title for the alert.
         /// </summary>
-        public string Title { get; set; }
+        public string? Title { get; set; }
 
         /// <summary>
         /// An optional long-form description of the alert.
         /// </summary>
-        public string Description { get; set; }
+        public string? Description { get; set; }
 
         /// <summary>
         /// The user id of the user who owns the alert; if <c>null</c>, the alert is shared.
         /// </summary>
-        public string OwnerId { get; set; }
+        public string? OwnerId { get; set; }
 
         /// <summary>
         /// If <c>true</c>, the alert can only be modified by users with the <see cref="Permission.Project"/> permission.
@@ -64,18 +64,18 @@ namespace Seq.Api.Model.Alerting
         /// <summary>
         /// An optional <see cref="SignalExpressionPart"/> limiting the data source that triggers the alert.
         /// </summary>
-        public SignalExpressionPart SignalExpression { get; set; }
+        public SignalExpressionPart? SignalExpression { get; set; }
         
         /// <summary>
         /// An optional <c>where</c> clause limiting the data source that triggers the alert.
         /// </summary>
-        public string Where { get; set; }
+        public string? Where { get; set; }
         
         /// <summary>
         /// Additional groupings applied to the data source. The <c>time()</c> grouping is controlled by the alerting
         /// infrastructure according to the <see cref="TimeGrouping"/> property and should not be specified here.
         /// </summary>
-        public List<GroupingColumnPart> GroupBy { get; set; } = new List<GroupingColumnPart>();
+        public List<GroupingColumnPart> GroupBy { get; set; } = [];
 
         /// <summary>
         /// The interval over which the alert condition will be measured.
@@ -86,12 +86,12 @@ namespace Seq.Api.Model.Alerting
         /// The individual measurements that will be tested by the alert condition.
         /// </summary>
         public List<ColumnPart> Select { get; set; } = [];
-        
+
         /// <summary>
         /// The alert condition. This is a <c>having</c> clause over the grouped results
         /// computed by the alert query.
         /// </summary>
-        public string Having { get; set; }
+        public string? Having { get; set; }
         
         /// <summary>
         /// A level indicating the severity or priority of the alert.
@@ -116,6 +116,6 @@ namespace Seq.Api.Model.Alerting
         /// <summary>
         /// Any recent activity for the alert.
         /// </summary>
-        public AlertActivityPart Activity { get; set; }
+        public AlertActivityPart? Activity { get; set; }
     }
 }

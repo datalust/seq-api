@@ -45,13 +45,13 @@ public class MetricsResourceGroup : ApiResourceGroup
     /// <param name="cancellationToken">Token through which the operation can be cancelled.</param>
     /// <returns>A structured result set.</returns>
     public async Task<MetricSearchResultPart> SearchAsync(
-        List<string> groups = null,
-        string filter = null,
+        List<string>? groups = null,
+        string? filter = null,
         int count = 30,
         DateTime? rangeStartUtc = null,
         DateTime? rangeEndUtc = null,
         TimeSpan? timeout = null,
-        Dictionary<string, object> variables = null,
+        Dictionary<string, object?>? variables = null,
         bool trace = false,
         CancellationToken cancellationToken = default)
     {
@@ -74,7 +74,7 @@ public class MetricsResourceGroup : ApiResourceGroup
     /// <returns>A structured result set.</returns>
     public async Task<List<MetricDimensionPart>> ListDimensionsAsync(
         int count = 30,
-        string metric  = null,
+        string? metric  = null,
         DateTime? rangeStartUtc = null,
         DateTime? rangeEndUtc = null,
         TimeSpan? timeout = null,
@@ -115,9 +115,9 @@ public class MetricsResourceGroup : ApiResourceGroup
         return await GroupPostAsync<EvaluationContextPart, List<object>>("DimensionValues", body, parameters, cancellationToken).ConfigureAwait(false);
     }
 
-    static Dictionary<string, object> MakeParameters(List<string> groups, string filter, int count, DateTime? rangeStartUtc, DateTime? rangeEndUtc, TimeSpan? timeout, bool trace)
+    static Dictionary<string, object?> MakeParameters(List<string>? groups, string? filter, int count, DateTime? rangeStartUtc, DateTime? rangeEndUtc, TimeSpan? timeout, bool trace)
     {
-        var parameters = new Dictionary<string, object>
+        var parameters = new Dictionary<string, object?>
         {
             [nameof(count)] = count
         };

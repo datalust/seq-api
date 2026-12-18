@@ -24,13 +24,13 @@ namespace Seq.Api.Model.Backups
         /// <summary>
         /// The time at which the backup was created (ISO-8601-encoded date/time).
         /// </summary>
-        public string CreatedAt { get; set; }
+        public string? CreatedAt { get; set; }
 
         /// <summary>
         /// The filename (without path information) of the backup, within the server's
         /// configured backup location.
         /// </summary>
-        public string Filename { get; set; }
+        public string? Filename { get; set; }
 
         /// <summary>
         /// The size, in bytes, of the backup file.

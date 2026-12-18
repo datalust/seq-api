@@ -22,12 +22,12 @@ namespace Seq.Api.Model.Users
         /// <summary>
         /// The friendly, human-readable name of the authentication provider.
         /// </summary>
-        public string Name { get; set; }
+        public string? Name { get; set; }
 
         /// <summary>
         /// The URL where the user can log in with the provider.
         /// </summary>
-        public string Url { get; set; }
+        public string? Url { get; set; }
 
         /// <summary>
         /// If <c>true</c>, the provider is shown as an additional/alternative way to

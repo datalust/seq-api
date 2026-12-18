@@ -24,7 +24,7 @@ namespace Seq.Api.Model.Security
         /// <summary>
         /// The name of the role.
         /// </summary>
-        public string Title { get; set; }
+        public string? Title { get; set; }
 
         /// <summary>
         /// Permissions granted to users in the role.
@@ -34,6 +34,6 @@ namespace Seq.Api.Model.Security
         /// <summary>
         /// Optionally, an extended description of the role.
         /// </summary>
-        public string Description { get; set; }
+        public string? Description { get; set; }
     }
 }

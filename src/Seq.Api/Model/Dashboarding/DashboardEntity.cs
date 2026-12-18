@@ -26,12 +26,12 @@ namespace Seq.Api.Model.Dashboarding
         /// <summary>
         /// The user who owns the dashboard. If <c>null</c>, the dashboard is shared.
         /// </summary>
-        public string OwnerId { get; set; }
+        public string? OwnerId { get; set; }
 
         /// <summary>
         /// The friendly, human-readable title for the dashboard.
         /// </summary>
-        public string Title { get; set; }
+        public string? Title { get; set; }
 
         /// <summary>
         /// If <c>true</c>, only users with <see cref="Permission.Project"/> can modify the dashboard.
@@ -41,7 +41,7 @@ namespace Seq.Api.Model.Dashboarding
         /// <summary>
         /// An optional <see cref="SignalExpressionPart"/> that limits the data contributing to the dashboard.
         /// </summary>
-        public SignalExpressionPart SignalExpression { get; set; }
+        public SignalExpressionPart? SignalExpression { get; set; }
 
         /// <summary>
         /// The list of charts included in the dashboard.

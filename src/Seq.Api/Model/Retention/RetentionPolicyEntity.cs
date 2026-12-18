@@ -13,7 +13,7 @@
 // limitations under the License.
 
 using System;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 using Seq.Api.Model.Shared;
 using Seq.Api.Model.Signals;
 
@@ -35,7 +35,7 @@ public class RetentionPolicyEntity : Entity
     /// to delete. If <c>null</c>, the policy will efficiently truncate the event store,
     /// deleting all events. Supported only when <see cref="DataSource"/> is <see cref="DataSource.Stream"/>.
     /// </summary>
-    public SignalExpressionPart RemovedSignalExpression { get; set; }
+    public SignalExpressionPart? RemovedSignalExpression { get; set; }
 
     /// <summary>
     /// The data source to delete from. If unspecified, defaults to <see cref="DataSource.Stream"/>
@@ -46,6 +46,6 @@ public class RetentionPolicyEntity : Entity
     /// Obsolete.
     /// </summary>
     [Obsolete("Replaced by RemovedSignalExpression."),
-     JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
-    public string SignalId { get; set; }
+     JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public string? SignalId { get; set; }
 }

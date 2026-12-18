@@ -14,7 +14,7 @@
 
 using System;
 using System.Collections.Generic;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 using Seq.Api.Model.Shared;
 
 // ReSharper disable UnusedAutoPropertyAccessor.Global
@@ -29,104 +29,104 @@ namespace Seq.Api.Model.Events
         /// <summary>
         /// The ISO-8601 timestamp at which the event occurred.
         /// </summary>
-        public string Timestamp { get; set; }
+        public string? Timestamp { get; set; }
 
         /// <summary>
         /// If the event represents a span, the ISO-8601 timestamp at which the span started.
         /// </summary>
-        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
-        public string Start { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? Start { get; set; }
         
         /// <summary>
         /// Properties associated with the event.
         /// </summary>
-        public List<EventPropertyPart> Properties { get; set; }
+        public List<EventPropertyPart>? Properties { get; set; }
 
         /// <summary>
         /// Pre-parsed tokens showing how the event's message is constructed from its properties.
         /// </summary>
-        public List<MessageTemplateTokenPart> MessageTemplateTokens { get; set; }
+        public List<MessageTemplateTokenPart>? MessageTemplateTokens { get; set; }
 
         /// <summary>
         /// A string describing the event's type, in dollar-prefixed hexadecimal; e.g. <c>$c0ffee00</c>.
         /// </summary>
-        public string EventType { get; set; }
+        public string? EventType { get; set; }
 
         /// <summary>
         /// A level associated with an event; <c>null</c> may indicate that the event is informational.
         /// </summary>
-        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
-        public string Level { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? Level { get; set; }
 
         /// <summary>
         /// An exception, stack trace/backtrace associated with the event.
         /// </summary>
-        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
-        public string Exception { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? Exception { get; set; }
 
         /// <summary>
         /// If requested, a pre-rendered version of the templated event message.
         /// </summary>
-        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
-        public string RenderedMessage { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? RenderedMessage { get; set; }
         
         /// <summary>
         /// A trace id associated with the event, if any.
         /// </summary>
-        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
-        public string TraceId { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? TraceId { get; set; }
 
         /// <summary>
         /// A span id associated with the event, if any.
         /// </summary>
-        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
-        public string SpanId { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? SpanId { get; set; }
 
         /// <summary>
         /// The id of the event's parent span, if any.
         /// </summary>
-        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
-        public string ParentId { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? ParentId { get; set; }
         
         /// <summary>
         /// If the event is a span, its kind. This will typically be one of either <c>Client</c>, <c>Server</c>,
         /// <c>Producer</c>, <c>Consumer</c>, or <c>Internal</c>. The span kind records how the span relates to its
         /// parent or child span within a trace.
         /// </summary>
-        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
-        public string SpanKind { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? SpanKind { get; set; }
         
         /// <summary>
         /// If the event is a span, any links it carries.
         /// </summary>
-        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
-        public List<object> SpanLinks { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public List<object>? SpanLinks { get; set; }
 
         /// <summary>
         /// A collection of properties describing the origin of the event, if any. These correspond to resource
         /// attributes in the OpenTelemetry protocol.
         /// </summary>
-        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
-        public List<EventPropertyPart> Resource { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public List<EventPropertyPart>? Resource { get; set; }
         
         /// <summary>
         /// A collection of properties describing the instrumentation that produced an event, if any. These correspond
         /// to instrumentation scope attributes in the OpenTelemetry protocol, and may include the OpenTelemetry scope name
         /// in a well-known <c>name</c> property.
         /// </summary>
-        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
-        public List<EventPropertyPart> Scope { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public List<EventPropertyPart>? Scope { get; set; }
         
         /// <summary>
         /// If the event is a span, the elapsed time between the start and end of the span.
         /// </summary>
-        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public TimeSpan? Elapsed { get; set; }
         
         /// <summary>
         /// If the event is a metric, the definitions of its metric samples.
         /// </summary>
-        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
-        public List<EventPropertyPart> Definitions { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public List<EventPropertyPart>? Definitions { get; set; }
     }
 }

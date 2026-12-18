@@ -15,8 +15,6 @@
 using System;
 using System.Net;
 
-#nullable enable
-
 namespace Seq.Api.Client;
 
 /// <summary>

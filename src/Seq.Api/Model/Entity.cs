@@ -14,8 +14,8 @@
 
 using System;
 using System.Collections.Generic;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace Seq.Api.Model
 {
@@ -39,7 +39,7 @@ namespace Seq.Api.Model
         /// The entity's unique identifier. This will be <c>null</c> if a newly-instantiated <see cref="Entity"/>
         /// has not yet been sent to the server.
         /// </summary>
-        public string Id { get; set; }
+        public string? Id { get; set; }
 
         /// <summary>
         /// A collection of outbound links from the entity. This will be empty if the entity
@@ -50,8 +50,8 @@ namespace Seq.Api.Model
         /// <summary>
         /// Facilitates backwards compatibility in the Seq server. Should not be used by consumers/clients.
         /// </summary>
-        [JsonExtensionData, JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+        [JsonExtensionData]
         [Obsolete("Facilitates backwards compatibility in the Seq server. Should not be used by consumers/clients.")]
-        public Dictionary<string, JToken> ExtensionData { get; set; }
+        public Dictionary<string, JsonElement>? ExtensionData { get; set; }
     }
 }

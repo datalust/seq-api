@@ -22,11 +22,11 @@ namespace Seq.Api.Model.Data
         /// <summary>
         /// The key (e.g. grouping columns) that identify the timeseries.
         /// </summary>
-        public object[] Key { get; set; }
+        public required object?[] Key { get; set; }
 
         /// <summary>
         /// The timestamped slices in the series.
         /// </summary>
-        public TimeSlicePart[] Slices { get; set; }
+        public required TimeSlicePart[] Slices { get; set; }
     }
 }

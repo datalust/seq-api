@@ -14,7 +14,7 @@
 
 using System;
 using System.Collections.Generic;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 using Seq.Api.Serialization;
 
 namespace Seq.Api.Model
@@ -22,7 +22,7 @@ namespace Seq.Api.Model
     /// <summary>
     /// A collection of <see cref="Link"/>s indexed by case-insensitive name.
     /// </summary>
-    [JsonConverter(typeof(LinkCollectionConverter))]
+    [JsonConverter(typeof(LinkCollectionJsonConverter))]
     public class LinkCollection : Dictionary<string, Link>
     {
         /// <summary>

@@ -1,4 +1,4 @@
-﻿// Copyright Datalust and contributors. 
+﻿// Copyright © Datalust and contributors. 
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -27,13 +27,13 @@ namespace Seq.Api.Model.Alerting
         /// values of sensitive settings, which are not round-tripped to the client for editing. When creating a
         /// new channel, this should be <c>null</c>.
         /// </summary>
-        public string Id { get; set; }
+        public string? Id { get; set; }
         
         /// <summary>
         /// The message used for the title or subject of the notification. If not specified, a default message based
         /// on the alert title will be used.
         /// </summary>
-        public string NotificationMessage { get; set; }
+        public string? NotificationMessage { get; set; }
 
         /// <summary>
         /// If <c>true</c>, notifications will include a sample of the events that contributed to the triggering of
@@ -51,7 +51,7 @@ namespace Seq.Api.Model.Alerting
         /// <summary>
         /// The id of an <see cref="AppInstanceEntity"/> that will receive notifications from the alert.
         /// </summary>
-        public string NotificationAppInstanceId { get; set; }
+        public required string NotificationAppInstanceId { get; set; }
 
         /// <summary>
         /// Additional properties that will be used to configure the notification app when triggered

@@ -14,7 +14,7 @@
 
 using System;
 using System.Collections.Generic;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 using Seq.Api.Model.Security;
 using Seq.Api.Model.Shared;
 
@@ -43,7 +43,7 @@ namespace Seq.Api.Model.Signals
         /// <summary>
         /// A long-form description of the signal's purpose and contents.
         /// </summary>
-        public string Description { get; set; }
+        public string? Description { get; set; }
 
         /// <summary>
         /// Filters that are combined (using the <c>and</c> operator) to identify events present in the signal.
@@ -60,7 +60,7 @@ namespace Seq.Api.Model.Signals
         /// </summary>
         // ReSharper disable once UnusedMember.Global
         [Obsolete("This member has been renamed `IsProtected` to better reflect its purpose.")]
-        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public bool? IsRestricted { get; set; }
 
         /// <summary>
@@ -81,11 +81,11 @@ namespace Seq.Api.Model.Signals
         /// <summary>
         /// If <see cref="Grouping"/> is <see cref="SignalGrouping.Explicit"/>, the name of the group in which the signal appears.
         /// </summary>
-        public string ExplicitGroupName { get; set; }
+        public string? ExplicitGroupName { get; set; }
 
         /// <summary>
         /// The user id of the user who owns the signal; if <c>null</c>, the signal is shared.
         /// </summary>
-        public string OwnerId { get; set; }
+        public string? OwnerId { get; set; }
     }
 }

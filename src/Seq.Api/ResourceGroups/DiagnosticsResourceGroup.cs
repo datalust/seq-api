@@ -71,7 +71,7 @@ namespace Seq.Api.ResourceGroups
         /// <returns>A timeseries showing the measurement over time.</returns>
         public async Task<MeasurementTimeseriesPart> GetMeasurementTimeseriesAsync(string measurement, CancellationToken cancellationToken = default)
         {
-            var parameters = new Dictionary<string, object>{ ["measurement"] = measurement };
+            var parameters = new Dictionary<string, object?>{ ["measurement"] = measurement };
             return await GroupGetAsync<MeasurementTimeseriesPart>("Metric", parameters, cancellationToken);
         }
 
@@ -92,7 +92,7 @@ namespace Seq.Api.ResourceGroups
             int? intervalSeconds,
             CancellationToken cancellationToken = default)
         {
-            var parameters = new Dictionary<string, object>
+            var parameters = new Dictionary<string, object?>
             {
                 ["rangeStart"] = rangeStart,
                 ["rangeEnd"] = rangeEnd,

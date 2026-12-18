@@ -51,10 +51,10 @@ namespace Seq.Api.ResourceGroups
             string query,
             DateTime? rangeStartUtc = null,
             DateTime? rangeEndUtc = null,
-            SignalExpressionPart signal = null,
-            SignalEntity unsavedSignal = null,
+            SignalExpressionPart? signal = null,
+            SignalEntity? unsavedSignal = null,
             TimeSpan? timeout = null,
-            Dictionary<string, object> variables = null,
+            Dictionary<string, object?>? variables = null,
             bool trace = false,
             CancellationToken cancellationToken = default)
         {
@@ -82,10 +82,10 @@ namespace Seq.Api.ResourceGroups
             string query,
             DateTime? rangeStartUtc = null,
             DateTime? rangeEndUtc = null,
-            SignalExpressionPart signal = null,
-            SignalEntity unsavedSignal = null,
+            SignalExpressionPart? signal = null,
+            SignalEntity? unsavedSignal = null,
             TimeSpan? timeout = null,
-            Dictionary<string, object> variables = null,
+            Dictionary<string, object?>? variables = null,
             bool trace = false,
             CancellationToken cancellationToken = default)
         {
@@ -111,10 +111,10 @@ namespace Seq.Api.ResourceGroups
             string query,
             DateTime? rangeStartUtc = null,
             DateTime? rangeEndUtc = null,
-            SignalExpressionPart signal = null,
-            SignalEntity unsavedSignal = null,
+            SignalExpressionPart? signal = null,
+            SignalEntity? unsavedSignal = null,
             TimeSpan? timeout = null,
-            Dictionary<string, object> variables = null,
+            Dictionary<string, object?>? variables = null,
             bool trace = false,
             CancellationToken cancellationToken = default)
         {
@@ -127,15 +127,15 @@ namespace Seq.Api.ResourceGroups
             string query,
             DateTime? rangeStartUtc,
             DateTime? rangeEndUtc,
-            SignalExpressionPart signal,
-            SignalEntity unsavedSignal,
+            SignalExpressionPart? signal,
+            SignalEntity? unsavedSignal,
             TimeSpan? timeout,
-            Dictionary<string, object> variables,
+            Dictionary<string, object?>? variables,
             bool trace,
             out EvaluationContextPart body,
-            out Dictionary<string, object> parameters)
+            out Dictionary<string, object?> parameters)
         {
-            parameters = new Dictionary<string, object>
+            parameters = new Dictionary<string, object?>
             {
                 {"q", query}
             };

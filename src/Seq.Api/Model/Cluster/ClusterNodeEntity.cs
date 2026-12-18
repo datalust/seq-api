@@ -1,4 +1,4 @@
-// Copyright Datalust and contributors. 
+// Copyright © Datalust and contributors. 
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -22,17 +22,17 @@ namespace Seq.Api.Model.Cluster
         /// <summary>
         /// An informational name associated with the node.
         /// </summary>
-        public string Name { get; set; }
+        public string? Name { get; set; }
         
         /// <summary>
         /// The address the node will serve intra-cluster traffic on.
         /// </summary>
-        public string ClusterListenUri { get; set; }
+        public string? ClusterListenUri { get; set; }
         
         /// <summary>
         /// The address the node will serve regular API requests on.
         /// </summary>
-        public string InternalListenUri { get; set; }
+        public string? InternalListenUri { get; set; }
         
         /// <summary>
         /// Whether any writes have occurred since the node's last completed sync.

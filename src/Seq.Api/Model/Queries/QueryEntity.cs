@@ -38,7 +38,7 @@ namespace Seq.Api.Model.Queries
         /// <summary>
         /// A long-form description of the query.
         /// </summary>
-        public string Description { get; set; }
+        public string? Description { get; set; }
 
         /// <summary>
         /// The query text.
@@ -53,7 +53,7 @@ namespace Seq.Api.Model.Queries
         /// <summary>
         /// The id of a user who owns this query. If <c>null</c>, the query is shared.
         /// </summary>
-        public string OwnerId { get; set; }
+        public string? OwnerId { get; set; }
 
     }
 }

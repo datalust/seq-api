@@ -24,12 +24,12 @@ namespace Seq.Api.Model.Apps
         /// <summary>
         /// The unique name identifying the setting.
         /// </summary>
-        public string Name { get; set; }
+        public string? Name { get; set; }
 
         /// <summary>
         /// A friendly, descriptive name of the setting.
         /// </summary>
-        public string DisplayName { get; set; }
+        public string? DisplayName { get; set; }
 
         /// <summary>
         /// Whether the setting is required in order for the app to function.
@@ -39,7 +39,7 @@ namespace Seq.Api.Model.Apps
         /// <summary>
         /// Long-form description of the setting.
         /// </summary>
-        public string HelpText { get; set; }
+        public string? HelpText { get; set; }
 
         /// <summary>
         /// The type of value accepted for the setting; valid values are <c>Text</c>, <c>Select</c>,
@@ -47,13 +47,13 @@ namespace Seq.Api.Model.Apps
         /// </summary>
         /// <remarks>An enum was historically not used here in order to improve
         /// forwards/backwards compatibility.</remarks>
-        public string Type { get; set; }
+        public string? Type { get; set; }
         
         /// <summary>
         /// For settings of <see cref="Type"/> <c>Select</c>, a description of the values that can be chosen
         /// for the setting.
         /// </summary>
-        public List<AppSettingValuePart> AllowedValues { get; set; } = new List<AppSettingValuePart>();
+        public List<AppSettingValuePart>? AllowedValues { get; set; }
 
         /// <summary>
         /// If the setting value contains code in a programming or markup language, the
@@ -64,6 +64,6 @@ namespace Seq.Api.Model.Apps
         /// Linguist</a>. The generic value <c>code</c> will be specified if the language is non-specific but
         /// the value should be displayed in fixed-width font. Seq also recognizes the special Seq-specific
         /// <c>template</c> and <c>expression</c> syntaxes.</remarks>
-        public string Syntax { get; set; }
+        public string? Syntax { get; set; }
     }
 }

@@ -15,8 +15,6 @@
 using System.Collections.Generic;
 using Seq.Api.Model.Signals;
 
-#nullable enable
-
 namespace Seq.Api.Model.Shared
 {
     /// <summary>

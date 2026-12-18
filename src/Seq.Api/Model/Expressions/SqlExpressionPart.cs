@@ -22,6 +22,6 @@ namespace Seq.Api.Model.Expressions
         /// <summary>
         /// The expression in SQL-style syntax.
         /// </summary>
-        public string Expression { get; set; }
+        public string? Expression { get; set; }
     }
 }

@@ -17,12 +17,13 @@ using System.Collections.Generic;
 using System.Net;
 using System.Net.Http;
 using System.Threading;
+using System.Text.Json;
 using System.Threading.Tasks;
-using Newtonsoft.Json;
 using Seq.Api.Client;
 using Seq.Api.Model;
 using Seq.Api.Model.Root;
 using Seq.Api.Model.Shared;
+using Seq.Api.Serialization;
 using Seq.Api.ResourceGroups;
 
 namespace Seq.Api
@@ -34,7 +35,7 @@ namespace Seq.Api
     {
         readonly object _sync = new();
         readonly Dictionary<string, Task<ResourceGroup>> _resourceGroups = new();
-        Task<RootEntity> _root;
+        Task<RootEntity>? _root;
 
         /// <summary>
         /// Construct a <see cref="SeqConnection"/>.
@@ -43,7 +44,7 @@ namespace Seq.Api
         /// <param name="apiKey">An API key to use when making requests to the server, if required.</param>
         /// <param name="createHttpMessageHandler">An optional callback to construct the HTTP message handler used when making requests
         /// to the Seq API. The callback receives a <see cref="CookieContainer"/> that is shared with WebSocket requests made by the client.</param>
-        public SeqConnection(string serverUrl, string apiKey = null, Func<CookieContainer, HttpMessageHandler> createHttpMessageHandler = null)
+        public SeqConnection(string serverUrl, string? apiKey = null, Func<CookieContainer, HttpMessageHandler>? createHttpMessageHandler = null)
         {
             if (serverUrl == null) throw new ArgumentNullException(nameof(serverUrl));
             Client = new SeqApiClient(serverUrl, apiKey, createHttpMessageHandler);
@@ -245,11 +246,11 @@ namespace Seq.Api
             if (!throwOnFailure)
                 return false;
             
-            ErrorPart error = null;
+            ErrorPart? error = null;
             try
             {
                 var content = await response.Content.ReadAsStringAsync();
-                error = JsonConvert.DeserializeObject<ErrorPart>(content);
+                error = JsonSerializer.Deserialize<ErrorPart>(content, SeqApiJson.Options);
             }
             // ReSharper disable once EmptyGeneralCatchClause
             catch { }
@@ -274,7 +275,7 @@ namespace Seq.Api
 
             var rootEntity = await loadRoot.ConfigureAwait(false);
 
-            Task<ResourceGroup> loadGroup;
+            Task<ResourceGroup>? loadGroup;
             lock (_sync)
             {
                 // ReSharper disable once InvertIf

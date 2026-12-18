@@ -19,9 +19,8 @@ using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Converters;
 using Seq.Api.Model;
 using Seq.Api.Model.Root;
 using Seq.Api.Serialization;
@@ -46,13 +45,6 @@ public sealed class SeqApiClient : IDisposable
     const string CsrfTokenHeaderName = "X-Seq-CsrfToken";
     
     readonly CookieContainer _cookies = new();
-    readonly JsonSerializer _serializer = JsonSerializer.Create(
-        new JsonSerializerSettings
-        {
-            Converters = { new StringEnumConverter(), new LinkCollectionConverter() },
-            DateParseHandling = DateParseHandling.None,
-            FloatParseHandling = FloatParseHandling.Decimal
-        });
 
     /// <summary>
     /// Construct a <see cref="SeqApiClient"/>.
@@ -61,7 +53,7 @@ public sealed class SeqApiClient : IDisposable
     /// <param name="apiKey">An API key to use when making requests to the server, if required.</param>
     /// <param name="createHttpMessageHandler">An optional callback to construct the HTTP message handler used when making requests
     /// to the Seq API. The callback receives a <see cref="CookieContainer"/> that is shared with WebSocket requests made by the client.</param>
-    public SeqApiClient(string serverUrl, string apiKey = null, Func<CookieContainer, HttpMessageHandler> createHttpMessageHandler = null)
+    public SeqApiClient(string serverUrl, string? apiKey = null, Func<CookieContainer, HttpMessageHandler>? createHttpMessageHandler = null)
     {
         var httpMessageHandler = createHttpMessageHandler?.Invoke(_cookies) ??
 #if SOCKETS_HTTP_HANDLER
@@ -114,10 +106,20 @@ public sealed class SeqApiClient : IDisposable
     /// <param name="parameters">Named parameters to substitute into the link template, if required.</param>
     /// <param name="cancellationToken">A <see cref="CancellationToken"/> supporting cancellation.</param>
     /// <returns>The response entity.</returns>
-    public Task<TEntity> GetAsync<TEntity>(ILinked entity, string link, IDictionary<string, object> parameters = null, CancellationToken cancellationToken = default)
+    public Task<TEntity> GetAsync<TEntity>(ILinked entity, string link, IDictionary<string, object?>? parameters = null, CancellationToken cancellationToken = default)
     {
         var linkUri = ResolveLink(entity, link, parameters);
         return HttpGetAsync<TEntity>(linkUri, cancellationToken);
+    }
+
+    // Like `GetAsync()`, but permits the server to respond with a JSON `null`.
+    internal async Task<TEntity?> GetOrNullAsync<TEntity>(ILinked entity, string link, IDictionary<string, object?>? parameters = null, CancellationToken cancellationToken = default)
+        where TEntity : class
+    {
+        var linkUri = ResolveLink(entity, link, parameters);
+        var request = new HttpRequestMessage(HttpMethod.Get, linkUri);
+        var stream = await HttpSendAsync(request, cancellationToken).ConfigureAwait(false);
+        return Deserialize<TEntity>(stream);
     }
 
     /// <summary>
@@ -128,7 +130,7 @@ public sealed class SeqApiClient : IDisposable
     /// <param name="parameters">Named parameters to substitute into the link template, if required.</param>
     /// <param name="cancellationToken">A <see cref="CancellationToken"/> supporting cancellation.</param>
     /// <returns>The response as a string.</returns>
-    public Task<string> GetStringAsync(ILinked entity, string link, IDictionary<string, object> parameters = null, CancellationToken cancellationToken = default)
+    public Task<string> GetStringAsync(ILinked entity, string link, IDictionary<string, object?>? parameters = null, CancellationToken cancellationToken = default)
     {
         var linkUri = ResolveLink(entity, link, parameters);
         return HttpGetStringAsync(linkUri, cancellationToken);
@@ -143,7 +145,7 @@ public sealed class SeqApiClient : IDisposable
     /// <param name="parameters">Named parameters to substitute into the link template, if required.</param>
     /// <param name="cancellationToken">A <see cref="CancellationToken"/> supporting cancellation.</param>
     /// <returns>The response entities.</returns>
-    public Task<List<TEntity>> ListAsync<TEntity>(ILinked entity, string link, IDictionary<string, object> parameters = null, CancellationToken cancellationToken = default)
+    public Task<List<TEntity>> ListAsync<TEntity>(ILinked entity, string link, IDictionary<string, object?>? parameters = null, CancellationToken cancellationToken = default)
     {
         var linkUri = ResolveLink(entity, link, parameters);
         return HttpGetAsync<List<TEntity>>(linkUri, cancellationToken);
@@ -159,7 +161,7 @@ public sealed class SeqApiClient : IDisposable
     /// <param name="content">The request content.</param>
     /// <param name="cancellationToken">A <see cref="CancellationToken"/> supporting cancellation.</param>
     /// <returns>A task that signals request completion.</returns>
-    public async Task PostAsync<TEntity>(ILinked entity, string link, TEntity content, IDictionary<string, object> parameters = null, CancellationToken cancellationToken = default)
+    public async Task PostAsync<TEntity>(ILinked entity, string link, TEntity content, IDictionary<string, object?>? parameters = null, CancellationToken cancellationToken = default)
     {
         var linkUri = ResolveLink(entity, link, parameters);
         var request = new HttpRequestMessage(HttpMethod.Post, linkUri) { Content = MakeJsonContent(content) };
@@ -183,21 +185,21 @@ public sealed class SeqApiClient : IDisposable
     /// <param name="content">The request content.</param>
     /// <param name="cancellationToken">A <see cref="CancellationToken"/> supporting cancellation.</param>
     /// <returns>The response entity.</returns>
-    public async Task<TResponse> PostAsync<TEntity, TResponse>(ILinked entity, string link, TEntity content, IDictionary<string, object> parameters = null, CancellationToken cancellationToken = default)
+    public async Task<TResponse> PostAsync<TEntity, TResponse>(ILinked entity, string link, TEntity content, IDictionary<string, object?>? parameters = null, CancellationToken cancellationToken = default)
     {
         var linkUri = ResolveLink(entity, link, parameters);
         var request = new HttpRequestMessage(HttpMethod.Post, linkUri) { Content = MakeJsonContent(content) };
         var stream = await HttpSendAsync(request, cancellationToken).ConfigureAwait(false);
-        return _serializer.Deserialize<TResponse>(new JsonTextReader(new StreamReader(stream)));
+        return DeserializeRequired<TResponse>(stream);
     }
     
     // Callers are expected to derive 400 error information from the response stream. All other result status codes throw.
-    internal async Task<TResponse> TryPostAsync<TEntity, TResponse>(ILinked entity, string link, TEntity content, IDictionary<string, object> parameters = null, CancellationToken cancellationToken = default)
+    internal async Task<TResponse> TryPostAsync<TEntity, TResponse>(ILinked entity, string link, TEntity content, IDictionary<string, object?>? parameters = null, CancellationToken cancellationToken = default)
     {
         var linkUri = ResolveLink(entity, link, parameters);
         var request = new HttpRequestMessage(HttpMethod.Post, linkUri) { Content = MakeJsonContent(content) };
         var stream = await HttpTrySendAsync(request, cancellationToken).ConfigureAwait(false);
-        return _serializer.Deserialize<TResponse>(new JsonTextReader(new StreamReader(stream)));
+        return DeserializeRequired<TResponse>(stream);
     }
     /// <summary>
     /// Issue a <c>POST</c> request accepting a serialized <typeparamref name="TEntity"/> and returning a string by following <paramref name="link"/> from <paramref name="entity"/>.
@@ -209,7 +211,7 @@ public sealed class SeqApiClient : IDisposable
     /// <param name="content">The request content.</param>
     /// <param name="cancellationToken">A <see cref="CancellationToken"/> supporting cancellation.</param>
     /// <returns>The response string.</returns>
-    public async Task<string> PostReadStringAsync<TEntity>(ILinked entity, string link, TEntity content, IDictionary<string, object> parameters = null, CancellationToken cancellationToken = default)
+    public async Task<string> PostReadStringAsync<TEntity>(ILinked entity, string link, TEntity content, IDictionary<string, object?>? parameters = null, CancellationToken cancellationToken = default)
     {
         var linkUri = ResolveLink(entity, link, parameters);
         var request = new HttpRequestMessage(HttpMethod.Post, linkUri) { Content = MakeJsonContent(content) };
@@ -232,7 +234,7 @@ public sealed class SeqApiClient : IDisposable
     /// <param name="content">The request content.</param>
     /// <param name="cancellationToken">A <see cref="CancellationToken"/> supporting cancellation.</param>
     /// <returns>The response stream.</returns>
-    public async Task<Stream> PostReadStreamAsync<TEntity>(ILinked entity, string link, TEntity content, IDictionary<string, object> parameters = null, CancellationToken cancellationToken = default)
+    public async Task<Stream> PostReadStreamAsync<TEntity>(ILinked entity, string link, TEntity content, IDictionary<string, object?>? parameters = null, CancellationToken cancellationToken = default)
     {
         var linkUri = ResolveLink(entity, link, parameters);
         var request = new HttpRequestMessage(HttpMethod.Post, linkUri) { Content = MakeJsonContent(content) };
@@ -249,7 +251,7 @@ public sealed class SeqApiClient : IDisposable
     /// <param name="content">The request content.</param>
     /// <param name="cancellationToken">A <see cref="CancellationToken"/> supporting cancellation.</param>
     /// <returns>A task that signals request completion.</returns>
-    public async Task PutAsync<TEntity>(ILinked entity, string link, TEntity content, IDictionary<string, object> parameters = null, CancellationToken cancellationToken = default)
+    public async Task PutAsync<TEntity>(ILinked entity, string link, TEntity content, IDictionary<string, object?>? parameters = null, CancellationToken cancellationToken = default)
     {
         var linkUri = ResolveLink(entity, link, parameters);
         var request = new HttpRequestMessage(HttpMethod.Put, linkUri) { Content = MakeJsonContent(content) };
@@ -272,7 +274,7 @@ public sealed class SeqApiClient : IDisposable
     /// <param name="content">The request content.</param>
     /// <param name="cancellationToken">A <see cref="CancellationToken"/> supporting cancellation.</param>
     /// <returns>A task that signals request completion.</returns>
-    public async Task DeleteAsync<TEntity>(ILinked entity, string link, TEntity content, IDictionary<string, object> parameters = null, CancellationToken cancellationToken = default)
+    public async Task DeleteAsync<TEntity>(ILinked entity, string link, TEntity content, IDictionary<string, object?>? parameters = null, CancellationToken cancellationToken = default)
     {
         var linkUri = ResolveLink(entity, link, parameters);
         var request = new HttpRequestMessage(HttpMethod.Delete, linkUri) { Content = MakeJsonContent(content) };
@@ -296,12 +298,12 @@ public sealed class SeqApiClient : IDisposable
     /// <param name="content">The request content.</param>
     /// <param name="cancellationToken">A <see cref="CancellationToken"/> supporting cancellation.</param>
     /// <returns>The response entity.</returns>
-    public async Task<TResponse> DeleteAsync<TEntity, TResponse>(ILinked entity, string link, TEntity content, IDictionary<string, object> parameters = null, CancellationToken cancellationToken = default)
+    public async Task<TResponse> DeleteAsync<TEntity, TResponse>(ILinked entity, string link, TEntity content, IDictionary<string, object?>? parameters = null, CancellationToken cancellationToken = default)
     {
         var linkUri = ResolveLink(entity, link, parameters);
         var request = new HttpRequestMessage(HttpMethod.Delete, linkUri) { Content = MakeJsonContent(content) };
         var stream = await HttpSendAsync(request, cancellationToken).ConfigureAwait(false);
-        return _serializer.Deserialize<TResponse>(new JsonTextReader(new StreamReader(stream)));
+        return DeserializeRequired<TResponse>(stream);
     }
 
     /// <summary>
@@ -313,9 +315,9 @@ public sealed class SeqApiClient : IDisposable
     /// <param name="parameters">Named parameters to substitute into the link template, if required.</param>
     /// <param name="cancellationToken">A <see cref="CancellationToken"/> supporting cancellation.</param>
     /// <returns>A stream of values from the websocket.</returns>
-    public IAsyncEnumerable<TEntity> StreamAsync<TEntity>(ILinked entity, string link, IDictionary<string, object> parameters = null, CancellationToken cancellationToken = default)
+    public IAsyncEnumerable<TEntity> StreamAsync<TEntity>(ILinked entity, string link, IDictionary<string, object?>? parameters = null, CancellationToken cancellationToken = default)
     {
-        return WebSocketStreamAsync<NoMessage, TEntity>(entity, link, default, parameters, delegate { }, reader => _serializer.Deserialize<TEntity>(new JsonTextReader(reader)), cancellationToken);
+        return WebSocketStreamAsync<NoMessage, TEntity>(entity, link, default, parameters, delegate { }, DeserializeRequired<TEntity>, cancellationToken);
     }
 
     /// <summary>
@@ -331,9 +333,9 @@ public sealed class SeqApiClient : IDisposable
     /// <param name="parameters">Named parameters to substitute into the link template, if required.</param>
     /// <param name="cancellationToken">A <see cref="CancellationToken"/> supporting cancellation.</param>
     /// <returns>A stream of values from the websocket.</returns>
-    public IAsyncEnumerable<TEntity> StreamSendAsync<TMessage, TEntity>(ILinked entity, string link, TMessage message, IDictionary<string, object> parameters = null, CancellationToken cancellationToken = default)
+    public IAsyncEnumerable<TEntity> StreamSendAsync<TMessage, TEntity>(ILinked entity, string link, TMessage message, IDictionary<string, object?>? parameters = null, CancellationToken cancellationToken = default)
     {
-        return WebSocketStreamAsync(entity, link, message, parameters, (writer, m) => _serializer.Serialize(writer, m), reader => _serializer.Deserialize<TEntity>(new JsonTextReader(reader)), cancellationToken);
+        return WebSocketStreamAsync(entity, link, message, parameters, (stream, m) => JsonSerializer.Serialize(stream, m, m?.GetType() ?? typeof(TMessage), SeqApiJson.Options), DeserializeRequired<TEntity>, cancellationToken);
     }
 
     /// <summary>
@@ -344,9 +346,9 @@ public sealed class SeqApiClient : IDisposable
     /// <param name="parameters">Named parameters to substitute into the link template, if required.</param>
     /// <param name="cancellationToken">A <see cref="CancellationToken"/> supporting cancellation.</param>
     /// <returns>A stream of raw messages from the websocket.</returns>
-    public IAsyncEnumerable<string> StreamTextAsync(ILinked entity, string link, IDictionary<string, object> parameters = null, CancellationToken cancellationToken = default)
+    public IAsyncEnumerable<string> StreamTextAsync(ILinked entity, string link, IDictionary<string, object?>? parameters = null, CancellationToken cancellationToken = default)
     {
-        return WebSocketStreamAsync<NoMessage, string>(entity, link, default, parameters, delegate { }, reader => reader.ReadToEnd(), cancellationToken);
+        return WebSocketStreamAsync<NoMessage, string>(entity, link, default, parameters, delegate { }, ReadText, cancellationToken);
     }
         
     /// <summary>
@@ -361,9 +363,9 @@ public sealed class SeqApiClient : IDisposable
     /// <param name="parameters">Named parameters to substitute into the link template, if required.</param>
     /// <param name="cancellationToken">A <see cref="CancellationToken"/> supporting cancellation.</param>
     /// <returns>A stream of raw messages from the websocket.</returns>
-    public IAsyncEnumerable<string> StreamTextSendAsync<TMessage>(ILinked entity, string link, TMessage message, IDictionary<string, object> parameters = null, CancellationToken cancellationToken = default)
+    public IAsyncEnumerable<string> StreamTextSendAsync<TMessage>(ILinked entity, string link, TMessage message, IDictionary<string, object?>? parameters = null, CancellationToken cancellationToken = default)
     {
-        return WebSocketStreamAsync(entity, link, message, parameters, delegate { }, reader => reader.ReadToEnd(), cancellationToken);
+        return WebSocketStreamAsync(entity, link, message, parameters, delegate { }, ReadText, cancellationToken);
     }
 
     readonly struct NoMessage
@@ -371,9 +373,9 @@ public sealed class SeqApiClient : IDisposable
         // Type marker only.
     }
 
-    async IAsyncEnumerable<T> WebSocketStreamAsync<TMessage, T>(ILinked entity, string link, TMessage message, IDictionary<string, object> parameters, Action<TextWriter, TMessage> serialize, Func<TextReader, T> deserialize, [EnumeratorCancellation] CancellationToken cancellationToken = default)
+    async IAsyncEnumerable<T> WebSocketStreamAsync<TMessage, T>(ILinked entity, string link, TMessage message, IDictionary<string, object?>? parameters, Action<Stream, TMessage> serialize, Func<MemoryStream, T> deserialize, [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
-        var linkUri = EnsureAbsoluteWebSocketUri(ResolveLink(entity, link, parameters), HttpClient.BaseAddress);
+        var linkUri = EnsureAbsoluteWebSocketUri(ResolveLink(entity, link, parameters), HttpClient.BaseAddress!);
 
         using var socket = new ClientWebSocket();
             
@@ -394,15 +396,10 @@ public sealed class SeqApiClient : IDisposable
         
         var buffer = new byte[16 * 1024];
         using var current = new MemoryStream();
-        var encoding = new UTF8Encoding(false);
-        using var reader = new StreamReader(current, encoding);
 
         if (message is not NoMessage)
         {
-            var w = new StreamWriter(current, encoding);
-            serialize(w, message);
-            // ReSharper disable once MethodHasAsyncOverload MethodHasAsyncOverloadWithCancellation
-            w.Flush();
+            serialize(current, message);
             await socket.SendAsync(new ArraySegment<byte>(current.GetBuffer(), 0, (int)current.Length),
                 WebSocketMessageType.Text, true, cancellationToken).WithApiExceptions().ConfigureAwait(false);
             current.Position = 0;
@@ -431,10 +428,9 @@ public sealed class SeqApiClient : IDisposable
                 if (received.EndOfMessage)
                 {
                     current.Position = 0;
-                    var value = deserialize(reader);
+                    var value = deserialize(current);
 
                     current.SetLength(0);
-                    reader.DiscardBufferedData();
 
                     yield return value;
                 }
@@ -446,8 +442,32 @@ public sealed class SeqApiClient : IDisposable
     {
         var request = new HttpRequestMessage(HttpMethod.Get, url);
         var stream = await HttpSendAsync(request, cancellationToken).ConfigureAwait(false);
-        return _serializer.Deserialize<T>(new JsonTextReader(new StreamReader(stream)));
+        return DeserializeRequired<T>(stream);
     }
+
+    internal static T DeserializeRequired<T>(string json) =>
+        RequireResult(json.Length == 0 ? default : JsonSerializer.Deserialize<T>(json, SeqApiJson.Options));
+
+    static T DeserializeRequired<T>(Stream stream) => RequireResult(Deserialize<T>(stream));
+
+    static T RequireResult<T>(T? result)
+    {
+        if (result == null)
+            throw new SeqApiException($"The Seq API returned a null {typeof(T).Name} response.");
+        return result;
+    }
+
+    static T? Deserialize<T>(Stream stream)
+    {
+        // An empty body is read as `null`, as it was by Newtonsoft.Json, rather than being malformed JSON.
+        if (stream.CanSeek && stream.Position == stream.Length)
+            return default;
+
+        return JsonSerializer.Deserialize<T>(stream, SeqApiJson.Options);
+    }
+
+    static string ReadText(MemoryStream message) =>
+        Encoding.UTF8.GetString(message.GetBuffer(), (int)message.Position, (int)(message.Length - message.Position));
 
     async Task<string> HttpGetStringAsync(string url, CancellationToken cancellationToken = default)
     {
@@ -486,10 +506,10 @@ public sealed class SeqApiClient : IDisposable
             return stream;
         }
 
-        ErrorPart error = null;
+        ErrorPart? error = null;
         try
         {
-            error = _serializer.Deserialize<ErrorPart>(new JsonTextReader(new StreamReader(stream)));
+            error = Deserialize<ErrorPart>(stream);
         }
         // ReSharper disable once EmptyGeneralCatchClause
         catch { }
@@ -501,14 +521,14 @@ public sealed class SeqApiClient : IDisposable
         throw new SeqApiException(exceptionMessage, response.StatusCode);
     }
 
-    StringContent MakeJsonContent(object content)
+    static StringContent MakeJsonContent(object? content)
     {
-        var json = new StringWriter();
-        _serializer.Serialize(json, content);
-        return new StringContent(json.ToString(), Encoding.UTF8, "application/json");
+        // Written as the value's runtime type, so that a subtype's members are included.
+        var json = JsonSerializer.Serialize(content, content?.GetType() ?? typeof(object), SeqApiJson.Options);
+        return new StringContent(json, Encoding.UTF8, "application/json");
     }
 
-    static string ResolveLink(ILinked entity, string link, IDictionary<string, object> parameters = null)
+    static string ResolveLink(ILinked entity, string link, IDictionary<string, object?>? parameters = null)
     {
         if (!entity.Links.TryGetValue(link, out var linkItem))
             throw new NotSupportedException($"The requested link `{link}` isn't available on entity `{entity}`.");
@@ -554,7 +574,7 @@ public sealed class SeqApiClient : IDisposable
         return absoluteUnknownScheme.ToString();
     }
 
-    internal void UpdateCsrfToken(string csrfToken)
+    internal void UpdateCsrfToken(string? csrfToken)
     {
         HttpClient.DefaultRequestHeaders.Remove(CsrfTokenHeaderName);
             

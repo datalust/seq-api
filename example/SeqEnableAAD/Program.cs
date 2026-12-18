@@ -59,7 +59,7 @@ static async Task Run(string server, string? username, string? tenantId, string?
     var aut = await connection.Settings.FindNamedAsync(SettingName.EntraIdAuthority);
     var tid = await connection.Settings.FindNamedAsync(SettingName.EntraIdTenantId);
 
-    user.Username = username;
+    user!.Username = username;
     provider.Value = "Microsoft Entra ID";
     cid.Value = clientId;
     ckey.Value = clientKey;

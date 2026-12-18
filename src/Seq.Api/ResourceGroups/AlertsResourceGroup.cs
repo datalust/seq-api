@@ -1,4 +1,4 @@
-// Copyright Datalust and contributors. 
+// Copyright © Datalust and contributors. 
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -42,7 +42,7 @@ namespace Seq.Api.ResourceGroups
         public async Task<AlertEntity> FindAsync(string id, CancellationToken cancellationToken = default)
         {
             if (id == null) throw new ArgumentNullException(nameof(id));
-            return await GroupGetAsync<AlertEntity>("Item", new Dictionary<string, object> { { "id", id } }, cancellationToken: cancellationToken).ConfigureAwait(false);
+            return await GroupGetAsync<AlertEntity>("Item", new Dictionary<string, object?> { { "id", id } }, cancellationToken: cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -53,9 +53,9 @@ namespace Seq.Api.ResourceGroups
         /// <param name="shared">If <c>true</c>, shared alerts will be included in the result.</param>
         /// <param name="cancellationToken"><see cref="CancellationToken"/> allowing the operation to be canceled.</param>
         /// <returns>A list containing matching alerts.</returns>
-        public async Task<List<AlertEntity>> ListAsync(string ownerId = null, bool shared = false, CancellationToken cancellationToken = default)
+        public async Task<List<AlertEntity>> ListAsync(string? ownerId = null, bool shared = false, CancellationToken cancellationToken = default)
         {
-            var parameters = new Dictionary<string, object> { { "ownerId", ownerId }, { "shared", shared } };
+            var parameters = new Dictionary<string, object?> { { "ownerId", ownerId }, { "shared", shared } };
             return await GroupListAsync<AlertEntity>("Items", parameters, cancellationToken).ConfigureAwait(false);
         }
 
@@ -66,9 +66,9 @@ namespace Seq.Api.ResourceGroups
         /// <param name="signal">The source of events that will contribute to the alert.</param>
         /// <param name="query">An SQL query that will supply default clauses to the new alert.</param>
         /// <returns>The unsaved alert.</returns>
-        public async Task<AlertEntity> TemplateAsync(SignalExpressionPart signal = null, string query = null, CancellationToken cancellationToken = default)
+        public async Task<AlertEntity> TemplateAsync(SignalExpressionPart? signal = null, string? query = null, CancellationToken cancellationToken = default)
         {
-            var parameters = new Dictionary<string, object>
+            var parameters = new Dictionary<string, object?>
             {
                 ["signal"] = signal?.ToString(),
                 ["q"] = query

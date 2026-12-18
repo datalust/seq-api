@@ -48,7 +48,7 @@ namespace Seq.Api.ResourceGroups
             CancellationToken cancellationToken = default)
         {
             if (id == null) throw new ArgumentNullException(nameof(id));
-            var parameters = new Dictionary<string, object>
+            var parameters = new Dictionary<string, object?>
             {
                 {"id", id},
                 {"includeEvent", includeEvent},
@@ -68,12 +68,12 @@ namespace Seq.Api.ResourceGroups
         /// <param name="includeEvent">If <c>true</c>, the event payload will be returned along with permalink metadata; otherwise, only metadata will be returned.</param>
         /// <returns>A list containing matching permalinks.</returns>
         public async Task<List<PermalinkEntity>> ListAsync(
-            string ownerId = null,
+            string? ownerId = null,
             bool includeEvent = false,
             bool renderEvent = false,
             CancellationToken cancellationToken = default)
         {
-            var parameters = new Dictionary<string, object>
+            var parameters = new Dictionary<string, object?>
             {
                 {"includeEvent", includeEvent},
                 {"renderEvent", renderEvent},

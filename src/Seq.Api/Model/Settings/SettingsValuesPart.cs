@@ -1,4 +1,4 @@
-// Copyright © Datalust and contributors.
+// Copyright © Datalust and contributors. 
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -13,7 +13,7 @@
 // limitations under the License.
 
 using System.Collections.Generic;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace Seq.Api.Model.Settings
 {
@@ -29,20 +29,20 @@ namespace Seq.Api.Model.Settings
         /// </summary>
         /// <remarks>When testing authentication settings, the <c>AuthenticationProvider</c> setting determines which
         /// provider is tested, and settings that don't apply to that provider are ignored.</remarks>
-        public Dictionary<string, object> Settings { get; set; } = new();
+        public Dictionary<string, object?> Settings { get; set; } = new();
 
         /// <summary>
         /// When testing settings for providers that check credentials locally (Active Directory), the username to
         /// sign in with. Must be <c>null</c> when applying settings.
         /// </summary>
-        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
-        public string Username { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? Username { get; set; }
 
         /// <summary>
         /// When testing settings for providers that check credentials locally (Active Directory), the password to
         /// sign in with. Must be <c>null</c> when applying settings.
         /// </summary>
-        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
-        public string Password { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? Password { get; set; }
     }
 }

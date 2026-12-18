@@ -39,7 +39,7 @@ namespace Seq.Api.ResourceGroups
         public async Task<AppEntity> FindAsync(string id, CancellationToken cancellationToken = default)
         {
             if (id == null) throw new ArgumentNullException(nameof(id));
-            return await GroupGetAsync<AppEntity>("Item", new Dictionary<string, object> { { "id", id } }, cancellationToken).ConfigureAwait(false);
+            return await GroupGetAsync<AppEntity>("Item", new Dictionary<string, object?> { { "id", id } }, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -81,7 +81,7 @@ namespace Seq.Api.ResourceGroups
         /// <param name="version">The version of the package to install. If <c>null</c>, the latest version of the package will be installed.</param>
         /// <param name="cancellationToken">A <see cref="CancellationToken"/> allowing the operation to be canceled.</param>
         /// <returns>The resulting app.</returns>
-        public async Task<AppEntity> InstallPackageAsync(string feedId, string packageId, string version = null, CancellationToken cancellationToken = default)
+        public async Task<AppEntity> InstallPackageAsync(string feedId, string packageId, string? version = null, CancellationToken cancellationToken = default)
         {
             if (feedId == null) throw new ArgumentNullException(nameof(feedId));
             if (packageId == null) throw new ArgumentNullException(nameof(packageId));
@@ -102,10 +102,10 @@ namespace Seq.Api.ResourceGroups
         /// <param name="force">If <c>true</c>, update the app package even if the same version is already installed.</param>
         /// <param name="cancellationToken">A <see cref="CancellationToken"/> allowing the operation to be canceled.</param>
         /// <returns>The app with updated package information.</returns>
-        public async Task<AppEntity> UpdatePackageAsync(AppEntity entity, string version = null, bool force = false, CancellationToken cancellationToken = default)
+        public async Task<AppEntity> UpdatePackageAsync(AppEntity entity, string? version = null, bool force = false, CancellationToken cancellationToken = default)
         {
             if (entity == null) throw new ArgumentNullException(nameof(entity));
-            var parameters = new Dictionary<string, object>();
+            var parameters = new Dictionary<string, object?>();
             if (force) parameters.Add("force", true);
             var identity = new AppPackageIdentityPart
             {

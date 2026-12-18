@@ -29,11 +29,11 @@ namespace Seq.Api.Model.Users
         /// <summary>
         /// Recent un-pinned searches, with the most recent included first.
         /// </summary>
-        public List<string> Recent { get; set; }
+        public List<string>? Recent { get; set; }
 
         /// <summary>
         /// Pinned search history items, with the most recent included first.
         /// </summary>
-        public List<string> Pinned { get; set; } 
+        public List<string>? Pinned { get; set; } 
     }
 }

@@ -1,4 +1,4 @@
-// Copyright Datalust and contributors. 
+// Copyright © Datalust and contributors. 
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -27,6 +27,6 @@ namespace Seq.Api.Model.Cluster
         /// <summary>
         /// An informational description of the reported status.
         /// </summary>
-        public string Description { get; set; }
+        public string? Description { get; set; }
     }
 }

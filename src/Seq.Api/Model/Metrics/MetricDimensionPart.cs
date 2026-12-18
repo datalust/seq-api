@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace Seq.Api.Model.Metrics;
 
@@ -26,18 +26,18 @@ public class MetricDimensionPart
     /// are not valid identifiers in the Seq query language. This member is guaranteed to contain a syntactically-valid
     /// expression that can be used directly in queries without manipulation.
     /// </summary>
-    public string Accessor { get; set; }
+    public string? Accessor { get; set; }
 
     /// <summary>
     /// The dimension's human-readable name, without namespace qualifiers such as <c>@Resource</c>, and potentially
     /// including syntactically-invalid elements. Omitted if identical to the value of <see cref="Accessor"/>.
     /// </summary>
-    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
-    public string Name { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public string? Name { get; set; }
 
     /// <summary>
     /// The dimension's namespace. Omitted if the namespace is the default <c>@Properties</c>.
     /// </summary>
-    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
-    public string Namespace { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public string? Namespace { get; set; }
 }

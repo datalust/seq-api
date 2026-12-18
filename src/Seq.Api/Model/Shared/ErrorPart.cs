@@ -22,6 +22,6 @@ namespace Seq.Api.Model.Shared
         /// <summary>
         /// The error message.
         /// </summary>
-        public string Error { get; set; }
+        public string? Error { get; set; }
     }
 }

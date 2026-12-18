@@ -22,11 +22,11 @@ namespace Seq.Api.Model.Shared
         /// <summary>
         /// The expression (<c>select</c>ed column) that computes the value of the measurement.
         /// </summary>
-        public string Value { get; set; }
+        public string? Value { get; set; }
 
         /// <summary>
         /// An optional label for the measurement (effectively the right-hand size of an <c>as</c> clause).
         /// </summary>
-        public string Label { get; set; }
+        public string? Label { get; set; }
     }
 }
