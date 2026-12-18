@@ -22,6 +22,6 @@ namespace Seq.Api.Model.Diagnostics
         /// <summary>
         /// Individual status messages.
         /// </summary>
-        public StatusMessagePart[] StatusMessages { get; set; }
+        public StatusMessagePart[]? StatusMessages { get; set; }
     }
 }

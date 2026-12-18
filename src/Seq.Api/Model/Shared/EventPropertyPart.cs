@@ -28,7 +28,7 @@ namespace Seq.Api.Model.Shared
         /// </summary>
         /// <param name="name">The property name (required).</param>
         /// <param name="value">The property value, or <c>null</c>.</param>
-        public EventPropertyPart(string name, object value)
+        public EventPropertyPart(string name, object? value)
         {
             Name = name ?? throw new ArgumentNullException(nameof(name));
             Value = value;
@@ -42,6 +42,6 @@ namespace Seq.Api.Model.Shared
         /// <summary>
         /// The property value, or <c>null</c>.
         /// </summary>
-        public object Value { get; }
+        public object? Value { get; }
     }
 }

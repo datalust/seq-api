@@ -22,16 +22,16 @@ namespace Seq.Api.Model.Apps
         /// <summary>
         /// The id of the <see cref="Seq.Api.Model.Feeds.NuGetFeedEntity"/> from which the package was installed.
         /// </summary>
-        public string NuGetFeedId { get; set; }
+        public string? NuGetFeedId { get; set; }
 
         /// <summary>
         /// The package id, for example <c>Seq.Input.HealthCheck</c>.
         /// </summary>
-        public string PackageId { get; set; }
+        public string? PackageId { get; set; }
 
         /// <summary>
         /// The version of the package.
         /// </summary>
-        public string Version { get; set; }
+        public string? Version { get; set; }
     }
 }

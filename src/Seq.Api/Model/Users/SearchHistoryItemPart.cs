@@ -24,7 +24,7 @@ namespace Seq.Api.Model.Users
         /// <summary>
         /// The search or query entered by the user into the search bar.
         /// </summary>
-        public string Search { get; set; }
+        public string? Search { get; set; }
 
         /// <summary>
         /// Status to apply to the search history item.

@@ -39,7 +39,7 @@ namespace Seq.Api.ResourceGroups
         public async Task<RoleEntity> FindAsync(string id, CancellationToken cancellationToken = default)
         {
             if (id == null) throw new ArgumentNullException(nameof(id));
-            return await GroupGetAsync<RoleEntity>("Item", new Dictionary<string, object> { { "id", id } }, cancellationToken).ConfigureAwait(false);
+            return await GroupGetAsync<RoleEntity>("Item", new Dictionary<string, object?> { { "id", id } }, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>

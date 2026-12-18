@@ -15,6 +15,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.Json.Serialization;
 using Tavis.UriTemplates;
 
 // ReSharper disable PossibleMultipleEnumeration
@@ -37,6 +38,7 @@ namespace Seq.Api.Model
         /// Construct a link.
         /// </summary>
         /// <param name="template">The URI template.</param>
+        [JsonConstructor]
         public Link(string template)
         {
             Template = template ?? throw new ArgumentNullException(nameof(template));
@@ -54,7 +56,7 @@ namespace Seq.Api.Model
         /// <returns>A constructed URI.</returns>
         /// <remarks>This method ensures that templates containing parameters cannot be accidentally
         /// used as URIs.</remarks>
-        public string GetUri(IDictionary<string, object> parameters = null)
+        public string GetUri(IDictionary<string, object?>? parameters = null)
         {
             if (Template == null) throw new InvalidOperationException("Attempted to process an empty URI template.");
 

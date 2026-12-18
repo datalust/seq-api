@@ -12,9 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#nullable enable
 using System.Collections.Generic;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace Seq.Api.Model.Metrics;
 
@@ -40,7 +39,7 @@ public class MetricPart
     /// The metric's human-readable name, without namespace qualifiers such as <c>@Resource</c>, and potentially
     /// including syntactically-invalid elements. Omitted if identical to the value of <see cref="Accessor"/>.
     /// </summary>
-    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public string? Name { get; set; }
 
     /// <summary>

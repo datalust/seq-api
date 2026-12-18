@@ -22,6 +22,6 @@ namespace Seq.Api.Model.Updates
         /// <summary>
         /// A description of the update.
         /// </summary>
-        public string Description { get; set; }
+        public string? Description { get; set; }
     }
 }

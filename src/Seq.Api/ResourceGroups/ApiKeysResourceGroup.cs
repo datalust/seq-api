@@ -44,7 +44,7 @@ namespace Seq.Api.ResourceGroups
         public async Task<ApiKeyEntity> FindAsync(string id, CancellationToken cancellationToken = default)
         {
             if (id == null) throw new ArgumentNullException(nameof(id));
-            return await GroupGetAsync<ApiKeyEntity>("Item", new Dictionary<string, object> { { "id", id } }, cancellationToken).ConfigureAwait(false);
+            return await GroupGetAsync<ApiKeyEntity>("Item", new Dictionary<string, object?> { { "id", id } }, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -55,9 +55,9 @@ namespace Seq.Api.ResourceGroups
         /// <param name="shared">If <c>true</c>, shared API keys will be included in the result.</param>
         /// <param name="cancellationToken"><see cref="CancellationToken"/> allowing the operation to be canceled.</param>
         /// <returns>A list containing matching API keys.</returns>
-        public async Task<List<ApiKeyEntity>> ListAsync(string ownerId = null, bool shared = false, CancellationToken cancellationToken = default)
+        public async Task<List<ApiKeyEntity>> ListAsync(string? ownerId = null, bool shared = false, CancellationToken cancellationToken = default)
         {
-            var parameters = new Dictionary<string, object> { { "ownerId", ownerId }, {"shared", shared} };
+            var parameters = new Dictionary<string, object?> { { "ownerId", ownerId }, {"shared", shared} };
             return await GroupListAsync<ApiKeyEntity>("Items", parameters, cancellationToken).ConfigureAwait(false);
         }
 
@@ -118,7 +118,7 @@ namespace Seq.Api.ResourceGroups
         /// <returns></returns>
         public async Task<MeasurementTimeseriesPart> GetMeasurementTimeseriesAsync(ApiKeyEntity entity, string measurement, CancellationToken cancellationToken = default)
         {
-            var parameters = new Dictionary<string, object>{ ["id"] = entity.Id, ["measurement"] = measurement };
+            var parameters = new Dictionary<string, object?>{ ["id"] = entity.Id, ["measurement"] = measurement };
             return await GroupGetAsync<MeasurementTimeseriesPart>("Metric", parameters, cancellationToken);
         }
 
@@ -130,7 +130,7 @@ namespace Seq.Api.ResourceGroups
         /// <returns></returns>
         public async Task<Dictionary<string, MeasurementTimeseriesPart>> GetAllMeasurementTimeseriesAsync(string measurement, CancellationToken cancellationToken = default)
         {
-            var parameters = new Dictionary<string, object>{ ["measurement"] = measurement };
+            var parameters = new Dictionary<string, object?>{ ["measurement"] = measurement };
             return await GroupGetAsync<Dictionary<string, MeasurementTimeseriesPart>>("Metrics", parameters, cancellationToken);
         }
     }

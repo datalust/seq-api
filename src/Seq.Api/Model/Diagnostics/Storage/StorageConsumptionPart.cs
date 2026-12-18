@@ -46,6 +46,6 @@ namespace Seq.Api.Model.Diagnostics.Storage
         /// A potentially-sparse rowset describing the storage space consumed
         /// for a range of timestamp intervals.
         /// </summary>
-        public RowsetPart Results { get; set; }
+        public RowsetPart? Results { get; set; }
     }
 }

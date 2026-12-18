@@ -41,7 +41,7 @@ namespace Seq.Api.Model.Apps
         /// <summary>
         /// A long-form description of the app.
         /// </summary>
-        public string Description { get; set; }
+        public string? Description { get; set; }
 
         /// <summary>
         /// Metadata describing the settings exposed by instances of the app.
@@ -57,7 +57,7 @@ namespace Seq.Api.Model.Apps
         /// <summary>
         /// Metadata describing the NuGet package containing the executable app components.
         /// </summary>
-        public AppPackagePart Package { get; set; }
+        public AppPackagePart? Package { get; set; }
 
         /// <summary>
         /// If <c>true</c>, the app produces an input stream and does not accept events itself.

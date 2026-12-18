@@ -41,7 +41,7 @@ namespace Seq.Api.ResourceGroups
         public async Task<QueryEntity> FindAsync(string id, CancellationToken cancellationToken = default)
         {
             if (id == null) throw new ArgumentNullException(nameof(id));
-            return await GroupGetAsync<QueryEntity>("Item", new Dictionary<string, object> { { "id", id } }, cancellationToken).ConfigureAwait(false);
+            return await GroupGetAsync<QueryEntity>("Item", new Dictionary<string, object?> { { "id", id } }, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -52,9 +52,9 @@ namespace Seq.Api.ResourceGroups
         /// <param name="shared">If <c>true</c>, shared queries will be included in the result.</param>
         /// <param name="cancellationToken"><see cref="CancellationToken"/> allowing the operation to be canceled.</param>
         /// <returns>A list containing matching queries.</returns>
-        public async Task<List<QueryEntity>> ListAsync(string ownerId = null, bool shared = false, CancellationToken cancellationToken = default)
+        public async Task<List<QueryEntity>> ListAsync(string? ownerId = null, bool shared = false, CancellationToken cancellationToken = default)
         {
-            var parameters = new Dictionary<string, object> { { "ownerId", ownerId }, { "shared", shared } };
+            var parameters = new Dictionary<string, object?> { { "ownerId", ownerId }, { "shared", shared } };
             return await GroupListAsync<QueryEntity>("Items", parameters, cancellationToken: cancellationToken).ConfigureAwait(false);
         }
 

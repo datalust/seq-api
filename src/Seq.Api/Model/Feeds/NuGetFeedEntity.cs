@@ -22,22 +22,22 @@ namespace Seq.Api.Model.Feeds
         /// <summary>
         /// The feed name.
         /// </summary>
-        public string Name { get; set; }
+        public string? Name { get; set; }
 
         /// <summary>
         /// A URI or folder path at which the feed is located.
         /// </summary>
-        public string Location { get; set; }
+        public string? Location { get; set; }
 
         /// <summary>
         /// If required, a username that will be sent when accessing the feed.
         /// </summary>
-        public string Username { get; set; }
+        public string? Username { get; set; }
 
         /// <summary>
         /// When <see cref="Username"/> is non-empty, can be used to set an associated
         /// password.
         /// </summary>
-        public string NewPassword { get; set; }
+        public string? NewPassword { get; set; }
     }
 }

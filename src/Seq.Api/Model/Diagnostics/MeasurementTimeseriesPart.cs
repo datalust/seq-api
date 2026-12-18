@@ -34,6 +34,6 @@ namespace Seq.Api.Model.Diagnostics
         /// <summary>
         /// The measurements at each interval, beginning with <see cref="MeasuredFrom"/>.
         /// </summary>
-        public long[] Measurements { get; set; }
+        public long[]? Measurements { get; set; }
     }
 }

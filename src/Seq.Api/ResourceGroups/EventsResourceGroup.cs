@@ -17,6 +17,7 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
+using Seq.Api.Client;
 using Seq.Api.Model.Events;
 using Seq.Api.Model.Shared;
 using Seq.Api.Model.Signals;
@@ -47,14 +48,14 @@ namespace Seq.Api.ResourceGroups
         public async Task<EventEntity> FindAsync(
             string id,
             bool render = false,
-            string permalinkId = null,
+            string? permalinkId = null,
             bool background = false,
             bool trace = false,
             CancellationToken cancellationToken = default)
         {
             if (id == null) throw new ArgumentNullException(nameof(id));
 
-            var parameters = new Dictionary<string, object> {{"id", id}};
+            var parameters = new Dictionary<string, object?> {{"id", id}};
             if (render) parameters.Add("render", true);
             if (permalinkId != null) parameters.Add("permalinkId", permalinkId);
             if (background) parameters.Add("background", true);
@@ -87,23 +88,23 @@ namespace Seq.Api.ResourceGroups
         /// <param name="trace">Enable detailed (server-side) query tracing.</param>
         /// <returns>The complete list of events, ordered from least to most recent.</returns>
         public async IAsyncEnumerable<EventEntity> EnumerateAsync(
-            SignalEntity unsavedSignal = null,
-            SignalExpressionPart signal = null,
-            string filter = null,
+            SignalEntity? unsavedSignal = null,
+            SignalExpressionPart? signal = null,
+            string? filter = null,
             int count = 30,
-            string startAtId = null,
-            string afterId = null,
+            string? startAtId = null,
+            string? afterId = null,
             bool render = false,
             DateTime? fromDateUtc = null,
             DateTime? toDateUtc = null,
-            string permalinkId = null,
-            Dictionary<string, object> variables = null,
+            string? permalinkId = null,
+            Dictionary<string, object?>? variables = null,
             bool background = false,
             bool trace = false,
             [EnumeratorCancellation]
             CancellationToken cancellationToken = default)
         {
-            var parameters = new Dictionary<string, object>{{ "count", count }};
+            var parameters = new Dictionary<string, object?>{{ "count", count }};
             if (signal != null) { parameters.Add("signal", signal.ToString()); }
             if (filter != null) { parameters.Add("filter", filter); }
             if (startAtId != null) { parameters.Add("startAtId", startAtId); }
@@ -161,18 +162,18 @@ namespace Seq.Api.ResourceGroups
         /// <param name="cancellationToken">Token through which the operation can be cancelled.</param>
         /// <returns>The complete list of events, ordered from least to most recent.</returns>
         public async IAsyncEnumerable<EventEntity> PagedEnumerateAsync(
-            SignalEntity unsavedSignal = null,
-            SignalExpressionPart signal = null,
-            string filter = null,
+            SignalEntity? unsavedSignal = null,
+            SignalExpressionPart? signal = null,
+            string? filter = null,
             int count = 30,
-            string startAtId = null,
-            string afterId = null,
+            string? startAtId = null,
+            string? afterId = null,
             bool render = false,
             DateTime? fromDateUtc = null,
             DateTime? toDateUtc = null,
             int? shortCircuitAfter = null,
-            string permalinkId = null,
-            Dictionary<string, object> variables = null,
+            string? permalinkId = null,
+            Dictionary<string, object?>? variables = null,
             bool background = false,
             bool trace = false,
             [EnumeratorCancellation]
@@ -191,7 +192,7 @@ namespace Seq.Api.ResourceGroups
                 var resultSet = await PageAsync(unsavedSignal, signal, filter, nextCount, startAtId, nextAfterId, render,
                     fromDateUtc, toDateUtc, shortCircuitAfter, permalinkId, variables, background, trace, cancellationToken).ConfigureAwait(false);
 
-                foreach (var evt in resultSet.Events)
+                foreach (var evt in resultSet.Events ?? [])
                 {
                     yield return evt;
                     remaining -= 1;
@@ -203,10 +204,13 @@ namespace Seq.Api.ResourceGroups
                 if (remaining <= 0)
                     yield break;
 
-                if (resultSet.Statistics.Status == ResultSetStatus.Complete)
+                var statistics = resultSet.Statistics ??
+                                 throw new SeqApiException("The Seq API returned a result set without statistics.");
+
+                if (statistics.Status == ResultSetStatus.Complete)
                     yield break;
                 
-                nextAfterId = resultSet.Statistics.LastReadEventId;
+                nextAfterId = statistics.LastReadEventId;
                 nextCount = Math.Min(remaining, pageSize);
             }
         }
@@ -237,17 +241,17 @@ namespace Seq.Api.ResourceGroups
         /// <param name="cancellationToken">Token through which the operation can be cancelled.</param>
         /// <returns>The result set with a page of events.</returns>
         public async Task<List<EventEntity>> ListAsync(
-            SignalEntity unsavedSignal = null,
-            SignalExpressionPart signal = null,
-            string filter = null,
+            SignalEntity? unsavedSignal = null,
+            SignalExpressionPart? signal = null,
+            string? filter = null,
             int count = 30,
-            string startAtId = null,
-            string afterId = null,
+            string? startAtId = null,
+            string? afterId = null,
             bool render = false,
             DateTime? fromDateUtc = null,
             DateTime? toDateUtc = null,
-            string permalinkId = null,
-            Dictionary<string, object> variables = null,
+            string? permalinkId = null,
+            Dictionary<string, object?>? variables = null,
             bool background = false,
             bool trace = false,
             CancellationToken cancellationToken = default)
@@ -287,23 +291,23 @@ namespace Seq.Api.ResourceGroups
         /// <param name="trace">Enable detailed (server-side) query tracing.</param>
         /// <returns>The result set with a page of events.</returns>
         public async Task<ResultSetPart> PageAsync(
-            SignalEntity unsavedSignal = null,
-            SignalExpressionPart signal = null,
-            string filter = null,
+            SignalEntity? unsavedSignal = null,
+            SignalExpressionPart? signal = null,
+            string? filter = null,
             int count = 30,
-            string startAtId = null,
-            string afterId = null,
+            string? startAtId = null,
+            string? afterId = null,
             bool render = false,
             DateTime? fromDateUtc = null,
             DateTime? toDateUtc = null,
             int? shortCircuitAfter = null,
-            string permalinkId = null,
-            Dictionary<string, object> variables = null,
+            string? permalinkId = null,
+            Dictionary<string, object?>? variables = null,
             bool background = false,
             bool trace = false,
             CancellationToken cancellationToken = default)
         {
-            var parameters = new Dictionary<string, object>{{ "count", count }};
+            var parameters = new Dictionary<string, object?>{{ "count", count }};
             if (signal != null) { parameters.Add("signal", signal.ToString()); }
             if (filter != null) { parameters.Add("filter", filter); }
             if (startAtId != null) { parameters.Add("startAtId", startAtId); }
@@ -334,15 +338,15 @@ namespace Seq.Api.ResourceGroups
         /// <param name="cancellationToken">Token through which the operation can be cancelled.</param>
         /// <returns>A result carrying the count of events deleted.</returns>
         public async Task<DeleteResultPart> DeleteAsync(
-            SignalEntity unsavedSignal = null,
-            SignalExpressionPart signal = null,
-            string filter = null,
+            SignalEntity? unsavedSignal = null,
+            SignalExpressionPart? signal = null,
+            string? filter = null,
             DateTime? fromDateUtc = null,
             DateTime? toDateUtc = null,
-            Dictionary<string, object> variables = null,
+            Dictionary<string, object?>? variables = null,
             CancellationToken cancellationToken = default)
         {
-            var parameters = new Dictionary<string, object>();
+            var parameters = new Dictionary<string, object?>();
             if (signal != null) { parameters.Add("signal", signal.ToString()); }
             if (filter != null) { parameters.Add("filter", filter); }
             if (fromDateUtc != null) { parameters.Add("fromDateUtc", fromDateUtc.Value); }
@@ -366,14 +370,14 @@ namespace Seq.Api.ResourceGroups
         /// <remarks>See <a href="https://docs.datalust.co/docs/posting-raw-events#section-compact-json-format">the Seq ingestion
         /// docs</a> for event schema information.</remarks>
         public async IAsyncEnumerable<EventEntity> StreamAsync(
-            SignalEntity unsavedSignal = null,
-            SignalExpressionPart signal = null,
-            string filter = null,
-            Dictionary<string, object> variables = null,
+            SignalEntity? unsavedSignal = null,
+            SignalExpressionPart? signal = null,
+            string? filter = null,
+            Dictionary<string, object?>? variables = null,
             bool render = false,
             [EnumeratorCancellation] CancellationToken cancellationToken = default)
         {
-            var parameters = new Dictionary<string, object>();
+            var parameters = new Dictionary<string, object?>();
             if (signal != null) { parameters.Add("signal", signal.ToString()); }
             if (filter != null) { parameters.Add("filter", filter); }
             if (render) { parameters.Add("render", true);}
@@ -413,15 +417,15 @@ namespace Seq.Api.ResourceGroups
         /// <remarks>See <a href="https://docs.datalust.co/docs/posting-raw-events#section-compact-json-format">the Seq ingestion
         /// docs</a> for event schema information.</remarks>
         public async IAsyncEnumerable<string> StreamDocumentsAsync(
-            SignalEntity unsavedSignal = null,
-            SignalExpressionPart signal = null,
-            string filter = null,
-            Dictionary<string, object> variables = null,
+            SignalEntity? unsavedSignal = null,
+            SignalExpressionPart? signal = null,
+            string? filter = null,
+            Dictionary<string, object?>? variables = null,
             bool render = false,
             bool clef = false,
             [EnumeratorCancellation] CancellationToken cancellationToken = default)
         {
-            var parameters = new Dictionary<string, object>();
+            var parameters = new Dictionary<string, object?>();
             if (signal != null) { parameters.Add("signal", signal.ToString()); }
             if (filter != null) { parameters.Add("filter", filter); }
             if (render) { parameters.Add("render", true);}

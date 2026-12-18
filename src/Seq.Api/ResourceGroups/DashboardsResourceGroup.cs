@@ -42,7 +42,7 @@ namespace Seq.Api.ResourceGroups
         public async Task<DashboardEntity> FindAsync(string id, bool partial = false, CancellationToken cancellationToken = default)
         {
             if (id == null) throw new ArgumentNullException(nameof(id));
-            return await GroupGetAsync<DashboardEntity>("Item", new Dictionary<string, object> { { "id", id }, { "partial", partial } }, cancellationToken).ConfigureAwait(false);
+            return await GroupGetAsync<DashboardEntity>("Item", new Dictionary<string, object?> { { "id", id }, { "partial", partial } }, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -54,9 +54,9 @@ namespace Seq.Api.ResourceGroups
         /// <param name="partial">If <c>true</c>, include only partial details in the result.</param>
         /// <param name="cancellationToken"><see cref="CancellationToken"/> allowing the operation to be canceled.</param>
         /// <returns>A list containing matching dashboards.</returns>
-        public async Task<List<DashboardEntity>> ListAsync(string ownerId = null, bool shared = false, bool partial = false, CancellationToken cancellationToken = default)
+        public async Task<List<DashboardEntity>> ListAsync(string? ownerId = null, bool shared = false, bool partial = false, CancellationToken cancellationToken = default)
         {
-            var parameters = new Dictionary<string, object> { { "ownerId", ownerId }, { "shared", shared }, { "partial", partial } };
+            var parameters = new Dictionary<string, object?> { { "ownerId", ownerId }, { "shared", shared }, { "partial", partial } };
             return await GroupListAsync<DashboardEntity>("Items", parameters, cancellationToken).ConfigureAwait(false);
         }
 

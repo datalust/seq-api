@@ -13,7 +13,7 @@
 // limitations under the License.
 
 using System;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 using Seq.Api.Model.Events;
 using Seq.Api.ResourceGroups;
 
@@ -33,12 +33,12 @@ namespace Seq.Api.Model.Permalinks
         /// <summary>
         /// The owner of the permalink.
         /// </summary>
-        public string OwnerId { get; set; }
+        public string? OwnerId { get; set; }
 
         /// <summary>
         /// The original id of the permalinked event.
         /// </summary>
-        public string EventId { get; set; }
+        public string? EventId { get; set; }
 
         /// <summary>
         /// When the permalink was created.
@@ -49,7 +49,7 @@ namespace Seq.Api.Model.Permalinks
         /// The event itself. Only populated when explicitly requested from the API.
         /// See <see cref="PermalinksResourceGroup.FindAsync"/>.
         /// </summary>
-        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
-        public EventEntity Event { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public EventEntity? Event { get; set; }
     }
 }

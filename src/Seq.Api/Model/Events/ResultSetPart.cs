@@ -25,12 +25,12 @@ namespace Seq.Api.Model.Events
         /// <summary>
         /// Matching events.
         /// </summary>
-        public List<EventEntity> Events { get; set; }
+        public List<EventEntity>? Events { get; set; }
 
         /// <summary>
         /// Statistics describing the server resources used to construct the
         /// result set.
         /// </summary>
-        public StatisticsPart Statistics { get; set; }
+        public StatisticsPart? Statistics { get; set; }
     }
 }

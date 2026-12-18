@@ -23,6 +23,6 @@ namespace Seq.Api.Model.Signals
         /// <summary>
         /// The expression to show as a column.
         /// </summary>
-        public string Expression { get; set; }
+        public string? Expression { get; set; }
     }
 }

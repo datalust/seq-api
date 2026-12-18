@@ -66,10 +66,18 @@ namespace Seq.Api.ResourceGroups
         /// <param name="parameters">Parameters that will be substituted into the operation's link template.</param>
         /// <param name="cancellationToken">A <see cref="CancellationToken"/> allowing the operation to be canceled.</param>
         /// <returns>The entity.</returns>
-        protected async Task<TEntity> GroupGetAsync<TEntity>(string link, IDictionary<string, object> parameters = null, CancellationToken cancellationToken = default)
+        protected async Task<TEntity> GroupGetAsync<TEntity>(string link, IDictionary<string, object?>? parameters = null, CancellationToken cancellationToken = default)
         {
             var group = await LoadGroupAsync(cancellationToken).ConfigureAwait(false);
             return await Client.GetAsync<TEntity>(group, link, parameters, cancellationToken).ConfigureAwait(false);
+        }
+
+        // Like `GroupGetAsync()`, but permits the server to respond with a JSON `null`.
+        internal async Task<TEntity?> GroupGetOrNullAsync<TEntity>(string link, IDictionary<string, object?>? parameters = null, CancellationToken cancellationToken = default)
+            where TEntity : class
+        {
+            var group = await LoadGroupAsync(cancellationToken).ConfigureAwait(false);
+            return await Client.GetOrNullAsync<TEntity>(group, link, parameters, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -79,7 +87,7 @@ namespace Seq.Api.ResourceGroups
         /// <param name="parameters">Parameters that will be substituted into the operation's link template.</param>
         /// <param name="cancellationToken">A <see cref="CancellationToken"/> allowing the operation to be canceled.</param>
         /// <returns>The string.</returns>
-        protected async Task<string> GroupGetStringAsync(string link, IDictionary<string, object> parameters = null, CancellationToken cancellationToken = default)
+        protected async Task<string> GroupGetStringAsync(string link, IDictionary<string, object?>? parameters = null, CancellationToken cancellationToken = default)
         {
             var group = await LoadGroupAsync(cancellationToken).ConfigureAwait(false);
             return await Client.GetStringAsync(group, link, parameters, cancellationToken).ConfigureAwait(false);
@@ -93,7 +101,7 @@ namespace Seq.Api.ResourceGroups
         /// <param name="parameters">Parameters that will be substituted into the operation's link template.</param>
         /// <param name="cancellationToken">A <see cref="CancellationToken"/> allowing the operation to be canceled.</param>
         /// <returns>The resulting entities.</returns>
-        protected async Task<List<TEntity>> GroupListAsync<TEntity>(string link, IDictionary<string, object> parameters = null, CancellationToken cancellationToken = default)
+        protected async Task<List<TEntity>> GroupListAsync<TEntity>(string link, IDictionary<string, object?>? parameters = null, CancellationToken cancellationToken = default)
         {
             var group = await LoadGroupAsync(cancellationToken).ConfigureAwait(false);
             return await Client.ListAsync<TEntity>(group, link, parameters, cancellationToken).ConfigureAwait(false);
@@ -108,7 +116,7 @@ namespace Seq.Api.ResourceGroups
         /// <param name="parameters">Parameters that will be substituted into the operation's link template.</param>
         /// <param name="cancellationToken">A <see cref="CancellationToken"/> allowing the operation to be canceled.</param>
         /// <returns>A task indicating completion.</returns>
-        protected async Task GroupPostAsync<TEntity>(string link, TEntity content, IDictionary<string, object> parameters = null, CancellationToken cancellationToken = default)
+        protected async Task GroupPostAsync<TEntity>(string link, TEntity content, IDictionary<string, object?>? parameters = null, CancellationToken cancellationToken = default)
         {
             var group = await LoadGroupAsync(cancellationToken).ConfigureAwait(false);
             await Client.PostAsync(group, link, content, parameters, cancellationToken).ConfigureAwait(false);
@@ -123,7 +131,7 @@ namespace Seq.Api.ResourceGroups
         /// <param name="parameters">Parameters that will be substituted into the operation's link template.</param>
         /// <param name="cancellationToken">A <see cref="CancellationToken"/> allowing the operation to be canceled.</param>
         /// <returns>The response string.</returns>
-        protected async Task<string> GroupPostReadStringAsync<TEntity>(string link, TEntity content, IDictionary<string, object> parameters = null, CancellationToken cancellationToken = default)
+        protected async Task<string> GroupPostReadStringAsync<TEntity>(string link, TEntity content, IDictionary<string, object?>? parameters = null, CancellationToken cancellationToken = default)
         {
             var group = await LoadGroupAsync(cancellationToken).ConfigureAwait(false);
             return await Client.PostReadStringAsync(group, link, content, parameters, cancellationToken).ConfigureAwait(false);
@@ -138,7 +146,7 @@ namespace Seq.Api.ResourceGroups
         /// <param name="parameters">Parameters that will be substituted into the operation's link template.</param>
         /// <param name="cancellationToken">A <see cref="CancellationToken"/> allowing the operation to be canceled.</param>
         /// <returns>The response stream.</returns>
-        protected async Task<Stream> GroupPostReadBytesAsync<TEntity>(string link, TEntity content, IDictionary<string, object> parameters = null, CancellationToken cancellationToken = default)
+        protected async Task<Stream> GroupPostReadBytesAsync<TEntity>(string link, TEntity content, IDictionary<string, object?>? parameters = null, CancellationToken cancellationToken = default)
         {
             var group = await LoadGroupAsync(cancellationToken).ConfigureAwait(false);
             return await Client.PostReadStreamAsync(group, link, content, parameters, cancellationToken).ConfigureAwait(false);
@@ -154,14 +162,14 @@ namespace Seq.Api.ResourceGroups
         /// <param name="parameters">Parameters that will be substituted into the operation's link template.</param>
         /// <param name="cancellationToken">A <see cref="CancellationToken"/> allowing the operation to be canceled.</param>
         /// <returns>The response type.</returns>
-        protected async Task<TResponse> GroupPostAsync<TEntity, TResponse>(string link, TEntity content, IDictionary<string, object> parameters = null, CancellationToken cancellationToken = default)
+        protected async Task<TResponse> GroupPostAsync<TEntity, TResponse>(string link, TEntity content, IDictionary<string, object?>? parameters = null, CancellationToken cancellationToken = default)
         {
             var group = await LoadGroupAsync(cancellationToken).ConfigureAwait(false);
             return await Client.PostAsync<TEntity, TResponse>(group, link, content, parameters, cancellationToken).ConfigureAwait(false);
         }
         
         // Callers are expected to derive 400 error information from the response stream. All other result status codes throw.
-        internal async Task<TResponse> GroupTryPostAsync<TEntity, TResponse>(string link, TEntity content, IDictionary<string, object> parameters = null, CancellationToken cancellationToken = default)
+        internal async Task<TResponse> GroupTryPostAsync<TEntity, TResponse>(string link, TEntity content, IDictionary<string, object?>? parameters = null, CancellationToken cancellationToken = default)
         {
             var group = await LoadGroupAsync(cancellationToken).ConfigureAwait(false);
             return await Client.TryPostAsync<TEntity, TResponse>(group, link, content, parameters, cancellationToken).ConfigureAwait(false);
@@ -176,7 +184,7 @@ namespace Seq.Api.ResourceGroups
         /// <param name="parameters">Parameters that will be substituted into the operation's link template.</param>
         /// <param name="cancellationToken">A <see cref="CancellationToken"/> allowing the operation to be canceled.</param>
         /// <returns>A task indicating completion.</returns>
-        protected async Task GroupPutAsync<TEntity>(string link, TEntity content, IDictionary<string, object> parameters = null, CancellationToken cancellationToken = default)
+        protected async Task GroupPutAsync<TEntity>(string link, TEntity content, IDictionary<string, object?>? parameters = null, CancellationToken cancellationToken = default)
         {
             var group = await LoadGroupAsync(cancellationToken).ConfigureAwait(false);
             await Client.PutAsync(group, link, content, parameters, cancellationToken).ConfigureAwait(false);
@@ -191,7 +199,7 @@ namespace Seq.Api.ResourceGroups
         /// <param name="parameters">Parameters that will be substituted into the operation's link template.</param>
         /// <param name="cancellationToken">A <see cref="CancellationToken"/> allowing the operation to be canceled.</param>
         /// <returns>A task indicating completion.</returns>
-        protected async Task GroupDeleteAsync<TEntity>(string link, TEntity content, IDictionary<string, object> parameters = null, CancellationToken cancellationToken = default)
+        protected async Task GroupDeleteAsync<TEntity>(string link, TEntity content, IDictionary<string, object?>? parameters = null, CancellationToken cancellationToken = default)
         {
             var group = await LoadGroupAsync(cancellationToken).ConfigureAwait(false);
             await Client.DeleteAsync(group, link, content, parameters, cancellationToken).ConfigureAwait(false);
@@ -207,7 +215,7 @@ namespace Seq.Api.ResourceGroups
         /// <param name="parameters">Parameters that will be substituted into the operation's link template.</param>
         /// <param name="cancellationToken">A <see cref="CancellationToken"/> allowing the operation to be canceled.</param>
         /// <returns>The response type.</returns>
-        protected async Task<TResponse> GroupDeleteAsync<TEntity, TResponse>(string link, TEntity content, IDictionary<string, object> parameters = null, CancellationToken cancellationToken = default)
+        protected async Task<TResponse> GroupDeleteAsync<TEntity, TResponse>(string link, TEntity content, IDictionary<string, object?>? parameters = null, CancellationToken cancellationToken = default)
         {
             var group = await LoadGroupAsync(cancellationToken).ConfigureAwait(false);
             return await Client.DeleteAsync<TEntity, TResponse>(group, link, content, parameters, cancellationToken).ConfigureAwait(false);
@@ -236,7 +244,7 @@ namespace Seq.Api.ResourceGroups
         /// <param name="cancellationToken">A <see cref="CancellationToken"/> allowing the operation to be canceled.</param>
         /// <returns>The response.</returns>
         protected async Task<TResponse> GroupCreateAsync<TEntity, TResponse>(TEntity entity,
-            IDictionary<string, object> parameters = null, CancellationToken cancellationToken = default)
+            IDictionary<string, object?>? parameters = null, CancellationToken cancellationToken = default)
             where TEntity : ILinked
         {
             ILinked resource;

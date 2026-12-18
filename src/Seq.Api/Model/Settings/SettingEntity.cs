@@ -25,12 +25,12 @@ namespace Seq.Api.Model.Settings
         /// The name of the setting. See <see cref="SettingName"/> for a selection
         /// of current values.
         /// </summary>
-        public string Name { get; set; }
+        public string? Name { get; set; }
 
         /// <summary>
         /// The value of the setting.
         /// </summary>
-        public object Value { get; set; }
+        public object? Value { get; set; }
 
         /// <summary>
         /// Indicates that the setting has a value, even when the server redacts that value and

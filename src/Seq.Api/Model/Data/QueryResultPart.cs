@@ -13,7 +13,7 @@
 // limitations under the License.
 
 using System.Collections.Generic;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace Seq.Api.Model.Data
 {
@@ -32,67 +32,67 @@ namespace Seq.Api.Model.Data
         /// <summary>
         /// The columns within the result set (at various levels of the hierarchy).
         /// </summary>
-        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
-        public string[] Columns { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string[]? Columns { get; set; }
 
         /// <summary>
         /// Metadata, grouped by column.
         /// </summary>
-        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
-        public Dictionary<int, ColumnMetadataPart> ColumnMetadata { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public Dictionary<int, ColumnMetadataPart>? ColumnMetadata { get; set; }
         
         /// <summary>
         /// Metadata for the time grouping column.
         /// </summary>
-        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
-        public ColumnMetadataPart TimeColumnMetadata { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public ColumnMetadataPart? TimeColumnMetadata { get; set; }
 
         /// <summary>
         /// Result rows.
         /// </summary>
-        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
-        public object[][] Rows { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public object?[][]? Rows { get; set; }
 
         /// <summary>
         /// Result time slices.
         /// </summary>
-        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
-        public TimeSlicePart[] Slices { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public TimeSlicePart[]? Slices { get; set; }
 
         /// <summary>
         /// Result timeseries.
         /// </summary>
-        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
-        public TimeseriesPart[] Series { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public TimeseriesPart[]? Series { get; set; }
         
         /// <summary>
         /// Result variables.
         /// </summary>
-        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
-        public Dictionary<string, object> Variables { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public Dictionary<string, object?>? Variables { get; set; }
 
         /// <summary>
         /// On error only, a description of the error.
         /// </summary>
-        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
-        public string Error { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string? Error { get; set; }
 
         /// <summary>
         /// Reasons for the <see cref="Error"/>.
         /// </summary>
-        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
-        public string[] Reasons { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string[]? Reasons { get; set; }
 
         /// <summary>
         /// A corrected version of the query, if one could be suggested.
         /// </summary>
-        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
-        public string Suggestion { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string? Suggestion { get; set; }
 
         /// <summary>
         /// Execution statistics.
         /// </summary>
-        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
-        public QueryExecutionStatisticsPart Statistics { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public QueryExecutionStatisticsPart? Statistics { get; set; }
     }
 }

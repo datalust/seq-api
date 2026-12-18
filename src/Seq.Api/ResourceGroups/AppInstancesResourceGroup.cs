@@ -43,7 +43,7 @@ namespace Seq.Api.ResourceGroups
         public async Task<AppInstanceEntity> FindAsync(string id, CancellationToken cancellationToken = default)
         {
             if (id == null) throw new ArgumentNullException(nameof(id));
-            return await GroupGetAsync<AppInstanceEntity>("Item", new Dictionary<string, object> { { "id", id } }, cancellationToken).ConfigureAwait(false);
+            return await GroupGetAsync<AppInstanceEntity>("Item", new Dictionary<string, object?> { { "id", id } }, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -65,7 +65,7 @@ namespace Seq.Api.ResourceGroups
         public async Task<AppInstanceEntity> TemplateAsync(string appId, CancellationToken cancellationToken = default)
         {
             if (appId == null) throw new ArgumentNullException(nameof(appId));
-            return await GroupGetAsync<AppInstanceEntity>("Template", new Dictionary<string, object> { { "appId", appId } }, cancellationToken).ConfigureAwait(false);
+            return await GroupGetAsync<AppInstanceEntity>("Template", new Dictionary<string, object?> { { "appId", appId } }, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -119,7 +119,7 @@ namespace Seq.Api.ResourceGroups
             if (eventId == null) throw new ArgumentNullException(nameof(eventId));
 
             var postedSettings = settingOverrides ?? new Dictionary<string, string>();
-            await Client.PostAsync(entity, "Invoke", postedSettings, new Dictionary<string, object>{{"eventId", eventId}}, cancellationToken);
+            await Client.PostAsync(entity, "Invoke", postedSettings, new Dictionary<string, object?>{{"eventId", eventId}}, cancellationToken);
         }
         
         /// <summary>
@@ -131,7 +131,7 @@ namespace Seq.Api.ResourceGroups
         /// <returns></returns>
         public async Task<MeasurementTimeseriesPart> GetMeasurementTimeseriesAsync(AppInstanceEntity entity, string measurement, CancellationToken cancellationToken = default)
         {
-            var parameters = new Dictionary<string, object>{ ["id"] = entity.Id, ["measurement"] = measurement };
+            var parameters = new Dictionary<string, object?>{ ["id"] = entity.Id, ["measurement"] = measurement };
             return await GroupGetAsync<MeasurementTimeseriesPart>("Metric", parameters, cancellationToken);
         }
     }

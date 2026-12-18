@@ -38,7 +38,7 @@ public class ExpressionsResourceGroup : ApiResourceGroup
     /// <returns>The expression in a strictly-valid form.</returns>
     public Task<ExpressionPart> ToStrictAsync(string fuzzy, CancellationToken cancellationToken = default)
     {
-        var parameters = new Dictionary<string, object>
+        var parameters = new Dictionary<string, object?>
         {
             [nameof(fuzzy)] = fuzzy
         };
@@ -56,7 +56,7 @@ public class ExpressionsResourceGroup : ApiResourceGroup
     /// <returns>The expression in a form that can be used within SQL queries.</returns>
     public Task<ExpressionPart> ToSqlAsync(string fuzzy, string schema = "stream", CancellationToken cancellationToken = default)
     {
-        var parameters = new Dictionary<string, object>
+        var parameters = new Dictionary<string, object?>
         {
             [nameof(fuzzy)] = fuzzy,
             [nameof(schema)] = schema

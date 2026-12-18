@@ -26,7 +26,7 @@ namespace Seq.Api.Model.Dashboarding
         /// <summary>
         /// The unique id assigned to the query.
         /// </summary>
-        public string Id { get; set; }
+        public string? Id { get; set; }
 
         /// <summary>
         /// The source of the data displayed by the chart.
@@ -46,12 +46,12 @@ namespace Seq.Api.Model.Dashboarding
         /// <summary>
         /// An optional filtering <c>where</c> clause limiting the data that contributes to the chart.
         /// </summary>
-        public string Where { get; set; }
+        public string? Where { get; set; }
 
         /// <summary>
         /// An optional <see cref="SignalExpressionPart"/> limiting the data that contributes to the chart.
         /// </summary>
-        public SignalExpressionPart SignalExpression { get; set; }
+        public SignalExpressionPart? SignalExpression { get; set; }
 
         /// <summary>
         /// A series of expressions used to group data returned by the query.
@@ -66,7 +66,7 @@ namespace Seq.Api.Model.Dashboarding
         /// <summary>
         /// A filter that limits which groups will be displayed on the chart. Not supported by all chart types.
         /// </summary>
-        public string Having { get; set; }
+        public string? Having { get; set; }
 
         /// <summary>
         /// An ordering applied to the results of the query; not supported by all chart types.

@@ -11,6 +11,7 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
+
 namespace Seq.Api.Model.Diagnostics.ColumnStore;
 
 /// <summary>
@@ -25,12 +26,12 @@ public class ColumnStatisticsPart
     /// Note that these names approximate the Seq query language syntax for referring to the column, but this is
     /// inexact.
     /// </summary>
-    public string Name { get; set; }
+    public string? Name { get; set; }
     
     /// <summary>
     /// A textual description of the native encoding scheme used for the column data.
     /// </summary>
-    public string Encoding { get; set; }
+    public string? Encoding { get; set; }
    
     /// <summary>
     /// The number of rows in which the column has a defined value.

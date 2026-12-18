@@ -28,6 +28,6 @@ namespace Seq.Api.Model.Settings
         /// <summary>
         /// If the test failed, a human-readable description of the problem.
         /// </summary>
-        public string Error { get; set; }
+        public string? Error { get; set; }
     }
 }

@@ -22,11 +22,11 @@ namespace Seq.Api.Model.Diagnostics
         /// <summary>
         /// A descriptive level (<c>Information</c>, <c>Warning</c>, or <c>Error</c>).
         /// </summary>
-        public string Level { get; set; }
+        public string? Level { get; set; }
 
         /// <summary>
         /// The message text.
         /// </summary>
-        public string Message { get; set; }
+        public string? Message { get; set; }
     }
 }

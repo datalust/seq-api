@@ -23,11 +23,11 @@ namespace Seq.Api.Model.Data
         /// The beginning of the interval contributing to the results,
         /// encoded as an ISO-8601 date/time string.
         /// </summary>
-        public string Time { get; set; }
+        public required string Time { get; set; }
 
         /// <summary>
         /// Result rows within the interval.
         /// </summary>
-        public object[][] Rows { get; set; }
+        public required object?[][] Rows { get; set; }
     }
 }

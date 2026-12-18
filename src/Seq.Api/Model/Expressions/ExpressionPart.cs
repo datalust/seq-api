@@ -22,7 +22,7 @@ namespace Seq.Api.Model.Expressions
         /// <summary>
         /// The expression in strict syntax.
         /// </summary>
-        public string StrictExpression { get; set; }
+        public string? StrictExpression { get; set; }
 
         /// <summary>
         /// Whether the expression was considered to be a free text search.
@@ -33,6 +33,6 @@ namespace Seq.Api.Model.Expressions
         /// If <see cref="MatchedAsText"/> is <c>true</c>, the reason that the
         /// expression was not considered a valid structured expression.
         /// </summary>
-        public string ReasonIfMatchedAsText { get; set; }
+        public string? ReasonIfMatchedAsText { get; set; }
     }
 }

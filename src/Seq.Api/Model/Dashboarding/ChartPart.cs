@@ -25,17 +25,17 @@ namespace Seq.Api.Model.Dashboarding
         /// <summary>
         /// The unique id assigned to the chart.
         /// </summary>
-        public string Id { get; set; }
+        public string? Id { get; set; }
 
         /// <summary>
         /// A human-friendly title for the chart.
         /// </summary>
-        public string Title { get; set; }
+        public string? Title { get; set; }
 
         /// <summary>
         /// An optional <see cref="SignalExpressionPart"/> that limits what data the chart will display.
         /// </summary>
-        public SignalExpressionPart SignalExpression { get; set; }
+        public SignalExpressionPart? SignalExpression { get; set; }
 
         /// <summary>
         /// The individual queries making up the chart. In most instances, only one query is currently supported
@@ -51,6 +51,6 @@ namespace Seq.Api.Model.Dashboarding
         /// <summary>
         /// A short summary of the chart contents.
         /// </summary>
-        public string Description { get; set; }
+        public string? Description { get; set; }
     }
 }

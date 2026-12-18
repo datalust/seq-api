@@ -23,7 +23,7 @@ namespace Seq.Api.Model.License
         /// The cryptographically-signed certificate that describes the
         /// license, or <c>null</c> if the server is using the default license.
         /// </summary>
-        public string LicenseText { get; set; }
+        public string? LicenseText { get; set; }
 
         /// <summary>
         /// Whether or not the license is valid for the server.
@@ -39,12 +39,12 @@ namespace Seq.Api.Model.License
         /// <summary>
         /// If the license is a subscription, the subscription id.
         /// </summary>
-        public string SubscriptionId { get; set; }
+        public string? SubscriptionId { get; set; }
 
         /// <summary>
         /// Information about the status of the license.
         /// </summary>
-        public string StatusDescription { get; set; }
+        public string? StatusDescription { get; set; }
 
         /// <summary>
         /// If <c>true</c>, see <see cref="StatusDescription"/> for important information.

@@ -22,7 +22,7 @@ namespace Seq.Api.Model.Shared
         /// <summary>
         /// A friendly, human-readable description of the filter.
         /// </summary>
-        public string Description { get; set; }
+        public string? Description { get; set; }
 
         /// <summary>
         /// If <c>true</c>, the description identifies events excluded by the filter. The
@@ -33,7 +33,7 @@ namespace Seq.Api.Model.Shared
         /// <summary>
         /// The strictly-valid expression language filter that identifies matching events.
         /// </summary>
-        public string Filter { get; set; }
+        public string? Filter { get; set; }
 
         /// <summary>
         /// Optionally, the original ("fuzzy") text entered by the user into the filter bar when
@@ -41,6 +41,6 @@ namespace Seq.Api.Model.Shared
         /// interpreted as free text - hence while it's displayed in the UI and forms the
         /// basis of user editing of the filter, the <see cref="Filter"/> value is executed.
         /// </summary>
-        public string FilterNonStrict { get; set; }
+        public string? FilterNonStrict { get; set; }
     }
 }

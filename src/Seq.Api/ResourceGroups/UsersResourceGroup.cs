@@ -42,7 +42,7 @@ namespace Seq.Api.ResourceGroups
         public async Task<UserEntity> FindAsync(string id, CancellationToken cancellationToken = default)
         {
             if (id == null) throw new ArgumentNullException(nameof(id));
-            return await GroupGetAsync<UserEntity>("Item", new Dictionary<string, object> { { "id", id } }, cancellationToken).ConfigureAwait(false);
+            return await GroupGetAsync<UserEntity>("Item", new Dictionary<string, object?> { { "id", id } }, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -50,9 +50,9 @@ namespace Seq.Api.ResourceGroups
         /// </summary>
         /// <param name="cancellationToken">A <see cref="CancellationToken"/> allowing the operation to be canceled.</param>
         /// <returns>The user, or <c>null</c> if no user is logged in.</returns>
-        public async Task<UserEntity> FindCurrentAsync(CancellationToken cancellationToken = default)
+        public async Task<UserEntity?> FindCurrentAsync(CancellationToken cancellationToken = default)
         {
-            return await GroupGetAsync<UserEntity>("Current", cancellationToken: cancellationToken).ConfigureAwait(false);
+            return await GroupGetOrNullAsync<UserEntity>("Current", cancellationToken: cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -172,12 +172,13 @@ namespace Seq.Api.ResourceGroups
         public async Task<UserEntity> LoginWindowsIntegratedAsync(CancellationToken cancellationToken = default)
         {
             var providers = await GroupGetAsync<AuthProvidersPart>("AuthenticationProviders", cancellationToken: cancellationToken).ConfigureAwait(false);
-            var provider = providers.Providers.SingleOrDefault(p => p.Name == "Integrated Windows Authentication");
+            var provider = providers.Providers?.SingleOrDefault(p => p.Name == "Integrated Windows Authentication");
             if (provider == null)
                 throw new SeqApiException("The Integrated Windows Authentication provider is not available.");
             var response = await Client.HttpClient.GetAsync(provider.Url, cancellationToken).ConfigureAwait(false);
             response.EnsureSuccessStatusCode();
-            return await FindCurrentAsync(cancellationToken).ConfigureAwait(false);
+            return await FindCurrentAsync(cancellationToken).ConfigureAwait(false) ??
+                   throw new SeqApiException("Integrated Windows Authentication did not result in a logged-in user.");
         }
         
         /// <summary>Reset the authentication properties stored for <paramref name="entity"/>. After this operation

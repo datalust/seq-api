@@ -26,17 +26,17 @@ namespace Seq.Api.Model.Workspaces
         /// <summary>
         /// A friendly, human-readable title for the workspace.
         /// </summary>
-        public string Title { get; set; }
+        public string? Title { get; set; }
 
         /// <summary>
         /// An optional long-form description of the workspace.
         /// </summary>
-        public string Description { get; set; }
+        public string? Description { get; set; }
 
         /// <summary>
         /// The id of the user who owns the workspace. If <c>null</c>, the workspace is shared.
         /// </summary>
-        public string OwnerId { get; set; }
+        public string? OwnerId { get; set; }
 
         /// <summary>
         /// If <c>true</c>, only users with the <see cref="Permission.Project"/> permission can modify the workspace.
@@ -47,7 +47,7 @@ namespace Seq.Api.Model.Workspaces
         /// An optional <see cref="SignalExpressionPart"/> that will be activated when opening the <em>Events</em>
         /// screen with the workspace selected.
         /// </summary>
-        public SignalExpressionPart DefaultSignalExpression { get; set; }
+        public SignalExpressionPart? DefaultSignalExpression { get; set; }
         
         /// <summary>
         /// Content included in the workspace.

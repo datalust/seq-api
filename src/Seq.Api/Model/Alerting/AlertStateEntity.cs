@@ -1,4 +1,4 @@
-﻿// Copyright Datalust and contributors. 
+﻿// Copyright © Datalust and contributors. 
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -25,22 +25,22 @@ namespace Seq.Api.Model.Alerting
         /// <summary>
         /// The unique id of the alert being described.
         /// </summary>
-        public string AlertId { get; set; }
+        public string? AlertId { get; set; }
         
         /// <summary>
         /// The alert's title.
         /// </summary>
-        public string Title { get; set; }
+        public string? Title { get; set; }
         
         /// <summary>
         /// The user id of the user who owns the alert; if <c>null</c>, the alert is shared.
         /// </summary>
-        public string OwnerId { get; set; }
+        public string? OwnerId { get; set; }
 
         /// <summary>
         /// The ids of app instances that receive notifications when the alert is triggered.
         /// </summary>
-        public List<string> NotificationAppInstanceIds { get; set; }
+        public List<string>? NotificationAppInstanceIds { get; set; }
         
         /// <summary>
         /// A level indicating the severity or priority of the alert.
@@ -50,6 +50,6 @@ namespace Seq.Api.Model.Alerting
         /// <summary>
         /// Any recent activity for the alert.
         /// </summary>
-        public AlertActivityPart Activity { get; set; }
+        public AlertActivityPart? Activity { get; set; }
     }
 }

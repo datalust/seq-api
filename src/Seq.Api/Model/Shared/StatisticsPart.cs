@@ -29,12 +29,12 @@ namespace Seq.Api.Model.Shared
         /// <summary>
         /// The id of the last event inspected in the search.
         /// </summary>
-        public string LastReadEventId { get; set; }
+        public string? LastReadEventId { get; set; }
 
         /// <summary>
         /// The timestamp of the last event inspected in the search.
         /// </summary>
-        public string LastReadEventTimestamp { get; set; }
+        public string? LastReadEventTimestamp { get; set; }
 
         /// <summary>
         /// Status of the result set.

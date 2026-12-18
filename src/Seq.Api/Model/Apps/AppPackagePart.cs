@@ -24,12 +24,12 @@ namespace Seq.Api.Model.Apps
         /// <summary>
         /// Package authorship information.
         /// </summary>
-        public string Authors { get; set; }
+        public string? Authors { get; set; }
         
         /// <summary>
         /// URL of the package license.
         /// </summary>
-        public string LicenseUrl { get; set; }
+        public string? LicenseUrl { get; set; }
 
         /// <summary>
         /// Whether an update is known to be available for the app.

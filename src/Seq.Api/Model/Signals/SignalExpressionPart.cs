@@ -15,7 +15,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace Seq.Api.Model.Signals
 {
@@ -35,22 +35,22 @@ namespace Seq.Api.Model.Signals
         /// When <see cref="Kind"/> is <see cref="SignalExpressionKind.Signal"/>, the id of the
         /// signal represented by this expression node.
         /// </summary>
-        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
-        public string SignalId { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string? SignalId { get; set; }
 
         /// <summary>
         /// When <see cref="Kind"/> is <see cref="SignalExpressionKind.Intersection"/> or
         /// <see cref="SignalExpressionKind.Union"/>, the left side of the operation.
         /// </summary>
-        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
-        public SignalExpressionPart Left { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public SignalExpressionPart? Left { get; set; }
 
         /// <summary>
         /// When <see cref="Kind"/> is <see cref="SignalExpressionKind.Intersection"/> or
         /// <see cref="SignalExpressionKind.Union"/>, the right side of the operation.
         /// </summary>
-        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
-        public SignalExpressionPart Right { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public SignalExpressionPart? Right { get; set; }
 
         /// <summary>
         /// Create a <see cref="SignalExpressionPart"/> representing a single signal.
@@ -108,8 +108,8 @@ namespace Seq.Api.Model.Signals
         /// of multiple signals.
         /// </summary>
         /// <param name="intersectIds">The ids of the intersected signals.</param>
-        /// <returns>The equivalent expression.</returns>
-        public static SignalExpressionPart FromIntersectedIds(IEnumerable<string> intersectIds)
+        /// <returns>The equivalent expression, or <c>null</c> if <paramref name="intersectIds"/> is empty.</returns>
+        public static SignalExpressionPart? FromIntersectedIds(IEnumerable<string> intersectIds)
         {
             if (intersectIds == null) throw new ArgumentNullException(nameof(intersectIds));
 
@@ -124,13 +124,13 @@ namespace Seq.Api.Model.Signals
         public override string ToString()
         {
             if (Kind == SignalExpressionKind.Signal)
-                return SignalId;
+                return SignalId!;
 
             if (Kind == SignalExpressionKind.Intersection)
-                return $"{Group(Left)},{Group(Right)}";
+                return $"{Group(Left!)},{Group(Right!)}";
 
             if (Kind == SignalExpressionKind.Union)
-                return $"{Group(Left)}~{Group(Right)}";
+                return $"{Group(Left!)}~{Group(Right!)}";
 
             throw new InvalidOperationException("Invalid signal expression kind.");
         }

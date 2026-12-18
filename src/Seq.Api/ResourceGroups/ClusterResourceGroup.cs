@@ -1,4 +1,4 @@
-// Copyright Datalust and contributors. 
+// Copyright © Datalust and contributors. 
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -15,10 +15,12 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
+using System.Text.Json;
 using System.Threading.Tasks;
-using Newtonsoft.Json;
+using Seq.Api.Client;
 using Seq.Api.Model.Cluster;
 using Seq.Api.Model.Shared;
+using Seq.Api.Serialization;
 
 namespace Seq.Api.ResourceGroups
 {
@@ -41,7 +43,7 @@ namespace Seq.Api.ResourceGroups
         public async Task<ClusterNodeEntity> FindAsync(string id, CancellationToken cancellationToken = default)
         {
             if (id == null) throw new ArgumentNullException(nameof(id));
-            return await GroupGetAsync<ClusterNodeEntity>("Item", new Dictionary<string, object> { { "id", id } }, cancellationToken).ConfigureAwait(false);
+            return await GroupGetAsync<ClusterNodeEntity>("Item", new Dictionary<string, object?> { { "id", id } }, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -82,15 +84,15 @@ namespace Seq.Api.ResourceGroups
             try
             {
                 var content = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
-                return JsonConvert.DeserializeObject<HealthCheckResultPart>(content);
+                return SeqApiClient.DeserializeRequired<HealthCheckResultPart>(content);
             }
             catch
             {
-                ErrorPart error = null;
+                ErrorPart? error = null;
                 try
                 {
                     var content = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
-                    error = JsonConvert.DeserializeObject<ErrorPart>(content);
+                    error = JsonSerializer.Deserialize<ErrorPart>(content, SeqApiJson.Options);
                 }
                 // ReSharper disable once EmptyGeneralCatchClause
                 catch { }
